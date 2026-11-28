@@ -224,6 +224,45 @@ p {
   line-height: 1.7;
 }
 
+.service-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.25rem 0 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid #dce1d8;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.service-list li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.service-list li::before {
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #84936f;
+  content: "";
+}
+
+.services-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #74816f;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
 .references {
   background: #f7f8f5;
 }
@@ -260,7 +299,7 @@ p {
   object-fit: cover;
 }
 
-.reference-art--naver {
+.reference-art--campaign {
   background: #fff7ed;
 }
 
