@@ -1,0 +1,286 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", "Noto Sans KR", sans-serif;
+  color: #17231e;
+  background: #f7f8f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --accent: #c9f267;
+  --muted: #64716b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 8vw;
+}
+
+.site-header {
+  background: #f7f8f5;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+}
+
+.brand span {
+  color: #75826f;
+  font-weight: 500;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.9rem;
+}
+
+.nav-cta {
+  padding: 0.7rem 1rem;
+  border: 1px solid #dce1d8;
+  border-radius: 999px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 570px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6rem 12vw;
+  background: #17231e;
+  color: #f7f8f5;
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  color: #718078;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.hero .eyebrow {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.hero h1 {
+  z-index: 1;
+  margin-bottom: 1rem;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  letter-spacing: -0.07em;
+  line-height: 1.2;
+}
+
+.hero-copy {
+  z-index: 1;
+  max-width: 33rem;
+  margin-bottom: 2rem;
+  color: #c4cdc7;
+  line-height: 1.8;
+}
+
+.button {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #17231e;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.hero-mark {
+  position: absolute;
+  right: 7vw;
+  bottom: -7rem;
+  color: #202e27;
+  font-size: min(60vw, 42rem);
+  font-weight: 700;
+  letter-spacing: -0.12em;
+  line-height: 1;
+}
+
+.section {
+  padding: 7rem 12vw;
+}
+
+.intro {
+  max-width: 60rem;
+}
+
+.section h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: -0.06em;
+  line-height: 1.3;
+}
+
+.intro > p:last-child {
+  max-width: 36rem;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.services {
+  background: #edf0e9;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.service-card {
+  min-height: 210px;
+  padding: 1.5rem;
+  border: 1px solid #dce1d8;
+  border-radius: 1rem;
+  background: #f7f8f5;
+}
+
+.service-number {
+  display: block;
+  margin-bottom: 2rem;
+  color: #74816f;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.service-card h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+}
+
+.service-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.site-footer {
+  gap: 1rem;
+  background: #17231e;
+  color: #f7f8f5;
+}
+
+.site-footer p {
+  margin-bottom: 0;
+  color: #c4cdc7;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .site-header,
+  .site-footer {
+    padding: 1.25rem 6vw;
+  }
+
+  .menu-toggle {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dce1d8;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  .navigation {
+    position: absolute;
+    z-index: 2;
+    top: 4.5rem;
+    right: 6vw;
+    display: none;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #dce1d8;
+    border-radius: 1rem;
+    background: #f7f8f5;
+  }
+
+  .navigation.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-cta {
+    border: 0;
+    padding: 0;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 5rem 7vw;
+  }
+
+  .hero-mark {
+    right: 0;
+    font-size: 85vw;
+  }
+
+  .section {
+    padding: 5rem 7vw;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 0;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
