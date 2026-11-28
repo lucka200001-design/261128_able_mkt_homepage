@@ -1,9 +1,11 @@
-# ABLE MKT Homepage
+# ABLE MKT 홈페이지
 
-Responsive starter homepage built with plain HTML, CSS, and JavaScript.
+네이버·당근 마케팅과 브랜드 블로그, SNS 계정 운영 서비스를 소개하는 반응형 홈페이지입니다.
 
-## Run locally
+## 로컬에서 보기
 
-Open `index.html` in a browser. No package installation or build step is required.
+`index.html`을 브라우저에서 열면 됩니다. 별도 설치나 빌드 과정은 필요하지 않습니다.
 
-Replace the sample copy, contact email, and services with the project's final content before publishing.
+## 문의
+
+박수현 · [010-9814-4485](tel:+821098144485)
