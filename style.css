@@ -358,6 +358,18 @@ p {
   background: #1b2540;
 }
 
+.reference-art--contain {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #e1e5de;
+}
+
+.reference-art--contain img {
+  height: auto;
+  object-fit: contain;
+}
+
 .reference-proof {
   margin: 0 0 1rem;
   overflow: hidden;
