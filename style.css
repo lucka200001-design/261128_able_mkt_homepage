@@ -398,8 +398,8 @@ p {
   background: #fff;
 }
 
-.reference-slider .slider-track img.slide-top {
-  object-position: top;
+.reference-slider .slider-track img.slide-contain {
+  object-fit: contain;
 }
 
 .slider-btn {
