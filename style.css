@@ -586,6 +586,12 @@ p {
   line-height: 1.6;
 }
 
+.result-period {
+  margin: 0.6rem 0 0;
+  color: #9aa49d;
+  font-size: 0.72rem;
+}
+
 .reference-note {
   margin: 1.25rem 0 0;
   color: var(--muted);
