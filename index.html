@@ -8,8 +8,8 @@
       content="네이버·당근 마케팅과 브랜드 SNS 운영, ABLE MKT와 함께하세요."
     />
     <title>네이버·당근 마케팅 전문 | ABLE MKT</title>
-    <link rel="stylesheet" href="style.css?v=20261206b" />
-    <script src="script.js?v=20261206c" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261207a" />
+    <script src="script.js?v=20261207a" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -118,12 +118,19 @@
           공개 가능한 광고 소재와 브랜드 콘텐츠, 실제 운영 성과를 소개합니다.
         </p>
         <div class="industry-filter" data-industry-filter hidden>
-          <div class="industry-chips" role="group" aria-label="업종 필터" data-industry-chips></div>
+          <div class="filter-row">
+            <span class="filter-label" aria-hidden="true">매체</span>
+            <div class="industry-chips" role="group" aria-label="매체 필터" data-media-chips></div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label" aria-hidden="true">업종</span>
+            <div class="industry-chips" role="group" aria-label="업종 필터" data-industry-chips></div>
+          </div>
           <p class="industry-count" role="status" aria-live="polite" data-industry-count></p>
         </div>
         <p class="reference-basis">당근 전문가모드 운영 성과는 최근 1년(2025.12.01 – 2026.12.03) 실제 광고 관리 화면 기준 · 50개 광고주 (별도 표기 제외)</p>
         <ul class="reference-grid">
-          <li class="reference-card" data-industry="shopping">
+          <li class="reference-card" data-media="meta" data-industry="shopping">
             <div class="reference-art reference-art--social">
               <img
                 src="assets/ablebio-social-card.png"
@@ -137,7 +144,7 @@
               <p>브랜드 로고와 해산물 제품 소재를 활용한 SNS 콘텐츠 레퍼런스</p>
             </div>
           </li>
-          <li class="reference-card" data-industry="law">
+          <li class="reference-card" data-media="daangn" data-industry="law">
             <div class="reference-art reference-art--report reference-slider" data-slider>
               <div class="slider-track" tabindex="0" aria-label="법률사무소 류 이미지 (좌우로 넘겨 보기)">
                 <img
@@ -167,7 +174,7 @@
               <p>광고비 약 166만 원으로 상담 문의 92건을 만든 지역 광고 운영 사례</p>
             </div>
           </li>
-          <li class="reference-card" data-industry="restaurant">
+          <li class="reference-card" data-media="daangn" data-industry="restaurant">
             <div class="reference-art reference-art--report">
               <img
                 src="assets/cheongung-daangn-review.png"
@@ -186,7 +193,7 @@
               <p>광고비 약 26만 원으로 매장 방문 후기와 재방문 고객을 만든 운영 사례</p>
             </div>
           </li>
-          <li class="reference-card" data-industry="insurance">
+          <li class="reference-card" data-media="daangn" data-industry="insurance">
             <div class="reference-art reference-art--report">
               <img
                 src="assets/insurance-recruiting-daangn-report.png"
@@ -205,7 +212,7 @@
               <p>육아·경력단절 여성을 대상으로, 솔직한 안내와 까다로운 채용 조건을 차별점으로 내세워 기획한 리쿠르팅 광고 소재</p>
             </div>
           </li>
-          <li class="reference-card" data-industry="leisure">
+          <li class="reference-card" data-media="daangn" data-industry="leisure">
             <div class="reference-art reference-art--camping">
               <img
                 src="assets/hangang-camping-daangn.jpg"
@@ -227,7 +234,7 @@
               </p>
             </div>
           </li>
-          <li class="reference-card" data-industry="living">
+          <li class="reference-card" data-media="daangn" data-industry="living">
             <div class="reference-art reference-art--contain">
               <img
                 src="assets/greencare-daangn-chat.png"
@@ -246,287 +253,287 @@
               <p>당근 소식과 단골 쿠폰으로 중고 농기계 구매 문의를 받아 전화 상담으로 연결한 사례</p>
             </div>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">장기렌트</p>
             <h3>바로렌트</h3>
             <strong class="result-key">상담 문의 6,027건</strong>
             <p class="result-sub">채팅 5,062 · 전화 965 / 클릭 431,717회 · 단골 3,770명</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">오토바이</p>
             <h3>아이씨모터스</h3>
             <strong class="result-key">클릭 123,614회</strong>
             <p class="result-sub">클릭률 2.37% · 클릭당 비용 147원</p>
           </li>
-          <li class="result-card" data-industry="etc">
+          <li class="result-card" data-media="daangn" data-industry="etc">
             <p class="result-tag">리드 수집</p>
             <h3>세이버</h3>
             <strong class="result-key">잠재고객 55명 · 신청 19건</strong>
             <p class="result-sub">클릭 53,338회 · 클릭률 3.31% · 클릭당 비용 122원</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">장기렌트</p>
             <h3>장기렌트-JP</h3>
             <strong class="result-key">서비스 신청 120건</strong>
             <p class="result-sub">신청 1건당 12,119원 · 클릭 12,269회</p>
           </li>
-          <li class="result-card" data-industry="shopping">
+          <li class="result-card" data-media="daangn" data-industry="shopping">
             <p class="result-tag">식품 · 상품 판매</p>
             <h3>에이블바이오</h3>
             <strong class="result-key">상품 주문 48건</strong>
             <p class="result-sub">주문금액 1,246,300원 · 클릭당 비용 113원 · 비즈프로필 단골 653명</p>
           </li>
-          <li class="result-card" data-industry="marketing">
+          <li class="result-card" data-media="daangn" data-industry="marketing">
             <p class="result-tag">마케팅/광고</p>
             <h3>에이블마케팅</h3>
             <strong class="result-key">상담 문의 106건</strong>
             <p class="result-sub">채팅 100 · 전화 6 / 단골 488명 · 후기 37건</p>
           </li>
-          <li class="result-card" data-industry="law">
+          <li class="result-card" data-media="daangn" data-industry="law">
             <p class="result-tag">변호사업</p>
             <h3>법무법인 류경</h3>
             <strong class="result-key">상담 문의 66건</strong>
             <p class="result-sub">채팅 58 · 전화 8 / 문의 1건당 약 1.2만 원 · 단골 102명</p>
           </li>
-          <li class="result-card" data-industry="law">
+          <li class="result-card" data-media="daangn" data-industry="law">
             <p class="result-tag">변호사업</p>
             <h3>체크레이즈 (데이법률사무소)</h3>
             <strong class="result-key">상담 문의 52건</strong>
             <p class="result-sub">채팅 39 · 전화 13 / 클릭 12,042회 · 클릭당 비용 124원</p>
           </li>
-          <li class="result-card" data-industry="etc">
+          <li class="result-card" data-media="daangn" data-industry="etc">
             <p class="result-tag">공유창고</p>
             <h3>미니창고다락 성수역2호점</h3>
             <strong class="result-key">클릭 18,563회</strong>
             <p class="result-sub">채팅·견적 문의 24건 · 단골 104명</p>
           </li>
-          <li class="result-card" data-industry="living">
+          <li class="result-card" data-media="daangn" data-industry="living">
             <p class="result-tag">에어컨 청소</p>
             <h3>우렁총각</h3>
             <strong class="result-key">견적·상담 문의 31건</strong>
             <p class="result-sub">견적 15 · 채팅 13 · 전화 3 / 비즈프로필 단골 1,943명 (지점 3곳)</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">자동차</p>
             <h3>디에이오토플랜</h3>
             <strong class="result-key">상담 문의 26건</strong>
             <p class="result-sub">채팅 23 · 전화 3 / 클릭당 비용 122원</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">렌터카</p>
             <h3>에이블파주렌트</h3>
             <strong class="result-key">문의·예약 22건</strong>
             <p class="result-sub">채팅 19 · 전화 2 · 예약 1 / 단골 32명</p>
           </li>
-          <li class="result-card" data-industry="health">
+          <li class="result-card" data-media="daangn" data-industry="health">
             <p class="result-tag">피부·미용 의원</p>
             <h3>예쁨주의쁨의원 대전</h3>
             <strong class="result-key">문의·예약 20건</strong>
             <p class="result-sub">예약 8 · 채팅 10 · 전화 2 / 단골 89명</p>
           </li>
-          <li class="result-card" data-industry="insurance">
+          <li class="result-card" data-media="daangn" data-industry="insurance">
             <p class="result-tag">보험 리쿠르팅</p>
             <h3>더금융서비스 더채움사업단</h3>
             <strong class="result-key">리드폼 잠재고객 14명</strong>
             <p class="result-sub">클릭 2,083회 · 클릭률 2.65%</p>
           </li>
-          <li class="result-card" data-industry="etc">
+          <li class="result-card" data-media="daangn" data-industry="etc">
             <p class="result-tag">물류·보관</p>
             <h3>화전물류보관</h3>
             <strong class="result-key">문의 7건</strong>
             <p class="result-sub">클릭률 3.04% · 클릭당 비용 109원 · 단골 14명</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">렌터카</p>
             <h3>카딜리스렌트</h3>
             <strong class="result-key">클릭 4,589회</strong>
             <p class="result-sub">클릭률 2.25% · 클릭당 비용 131원</p>
           </li>
-          <li class="result-card" data-industry="etc">
+          <li class="result-card" data-media="daangn" data-industry="etc">
             <p class="result-tag">부동산 분양</p>
             <h3>화성 스위트엠</h3>
             <strong class="result-key">클릭률 3.81%</strong>
             <p class="result-sub">클릭 1,337회 · 상품 주문 5건</p>
           </li>
-          <li class="result-card" data-industry="living">
+          <li class="result-card" data-media="daangn" data-industry="living">
             <p class="result-tag">배관 설비</p>
             <h3>스피드설비 김해하수구막힘</h3>
             <strong class="result-key">클릭 1,745회</strong>
             <p class="result-sub">단골 14명 · 클릭당 비용 171원</p>
           </li>
-          <li class="result-card" data-industry="leisure">
+          <li class="result-card" data-media="daangn" data-industry="leisure">
             <p class="result-tag">숙박 · 펜션</p>
             <h3>간절곶등대펜션</h3>
             <strong class="result-key">클릭당 비용 106원</strong>
             <p class="result-sub">문의 4건 · 단골 18명 · 쿠폰 다운로드 14건</p>
           </li>
-          <li class="result-card" data-industry="shopping">
+          <li class="result-card" data-media="daangn" data-industry="shopping">
             <p class="result-tag">온라인몰</p>
             <h3>클릭나라</h3>
             <strong class="result-key">클릭 1,448회</strong>
             <p class="result-sub">클릭률 2.18% · 클릭당 비용 117원</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">자동차</p>
             <h3>오토클립</h3>
             <strong class="result-key">클릭률 3.51%</strong>
             <p class="result-sub">클릭 341회 · 클릭당 비용 115원 · 채팅 2건</p>
           </li>
-          <li class="result-card" data-industry="education">
+          <li class="result-card" data-media="daangn" data-industry="education">
             <p class="result-tag">교육 · 교습소</p>
             <h3>루미북클럽 초록지붕독서논술</h3>
             <strong class="result-key">문의 3건</strong>
             <p class="result-sub">채팅 2 · 전화 1 / 단골 6명</p>
           </li>
-          <li class="result-card" data-industry="shopping">
+          <li class="result-card" data-media="daangn" data-industry="shopping">
             <p class="result-tag">꽃집 · 화환 자사몰</p>
             <h3>삼팔플라워</h3>
             <strong class="result-key">상세페이지 조회 1,895회</strong>
             <p class="result-sub">클릭 2,250회 · 클릭당 비용 109원 · 장바구니 12건 · 구매 2건</p>
             <p class="result-period">2025.11.03 – 11.30 기준</p>
           </li>
-          <li class="result-card" data-industry="marketing">
+          <li class="result-card" data-media="daangn" data-industry="marketing">
             <p class="result-tag">마케팅/광고</p>
             <h3>위드에스마케팅</h3>
             <strong class="result-key">클릭당 비용 109원</strong>
             <p class="result-sub">클릭 319회 · 단골 8명 · 문의 2건</p>
             <p class="result-period">2025.11.03 – 11.30 기준</p>
           </li>
-          <li class="result-card" data-industry="health">
+          <li class="result-card" data-media="daangn" data-industry="health">
             <p class="result-tag">병원 · 탈모치료</p>
             <h3>연세모에버의원</h3>
             <strong class="result-key">검색 광고 클릭률 3.21%</strong>
             <p class="result-sub">노출 18,202회 · 도달 14,351명 · 클릭 180회</p>
             <p class="result-period">2026.09.15 – 10.15 운영</p>
           </li>
-          <li class="result-card" data-industry="insurance">
+          <li class="result-card" data-media="daangn" data-industry="insurance">
             <p class="result-tag">보험 · 채용</p>
             <h3>삼성생명 리크루팅 (박민석)</h3>
             <strong class="result-key">리드폼 잠재고객 49건</strong>
             <p class="result-sub">잠재고객당 비용 44,512원 · 클릭 5,356회 · 클릭률 2.12%</p>
           </li>
-          <li class="result-card" data-industry="education">
+          <li class="result-card" data-media="daangn" data-industry="education">
             <p class="result-tag">IT 교육 · 홈페이지 제작</p>
             <h3>제이에스모바일</h3>
             <strong class="result-key">리드폼 잠재고객 29건</strong>
             <p class="result-sub">잠재고객당 비용 4,586원 · 전환율 3.01% · 클릭률 3.08%</p>
           </li>
-          <li class="result-card" data-industry="health">
+          <li class="result-card" data-media="daangn" data-industry="health">
             <p class="result-tag">뷰티 · 속눈썹 · 왁싱</p>
             <h3>너는꽃</h3>
             <strong class="result-key">리드폼 잠재고객 18건</strong>
             <p class="result-sub">예약 3건 · 상품 주문 4건 · 단골 42명 (광고계정 2개 합산)</p>
           </li>
-          <li class="result-card" data-industry="shopping">
+          <li class="result-card" data-media="daangn" data-industry="shopping">
             <p class="result-tag">반려동물 용품</p>
             <h3>애니베어</h3>
             <strong class="result-key">단골 132명</strong>
             <p class="result-sub">쿠폰 다운로드 90회 · 채팅 문의 13건 · 클릭 7,383회</p>
           </li>
-          <li class="result-card" data-industry="law">
+          <li class="result-card" data-media="daangn" data-industry="law">
             <p class="result-tag">법률 서비스</p>
             <h3>법무법인 대진</h3>
             <strong class="result-key">클릭 5,632회</strong>
             <p class="result-sub">노출 261,822회 · 클릭률 2.16% · 클릭당 비용 160원</p>
           </li>
-          <li class="result-card" data-industry="restaurant">
+          <li class="result-card" data-media="daangn" data-industry="restaurant">
             <p class="result-tag">음식점 · 중식</p>
             <h3>고짬뽕</h3>
             <strong class="result-key">클릭당 비용 114원</strong>
             <p class="result-sub">클릭 5,101회 · 길찾기 9회 · 후기 5건 · 단골 14명</p>
           </li>
-          <li class="result-card" data-industry="restaurant">
+          <li class="result-card" data-media="daangn" data-industry="restaurant">
             <p class="result-tag">음식점 · 해물칼국수</p>
             <h3>황제해물섬해물칼국수</h3>
             <strong class="result-key">쿠폰 다운로드 63회</strong>
             <p class="result-sub">단골 53명 · 관심 44회 · 클릭당 비용 115원</p>
           </li>
-          <li class="result-card" data-industry="health">
+          <li class="result-card" data-media="daangn" data-industry="health">
             <p class="result-tag">안경원</p>
             <h3>하브안경</h3>
             <strong class="result-key">도달 212,187명</strong>
             <p class="result-sub">노출 583,458회 · 채팅 문의 12건 · 단골 54명</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">렌터카</p>
             <h3>다모아렌트</h3>
             <strong class="result-key">도달 556,652명</strong>
             <p class="result-sub">노출 1,073,246회 · 채팅 문의 18건 · 단골 42명</p>
           </li>
-          <li class="result-card" data-industry="living">
+          <li class="result-card" data-media="daangn" data-industry="living">
             <p class="result-tag">에어컨 청소</p>
             <h3>제주그린존</h3>
             <strong class="result-key">상담 문의 15건</strong>
             <p class="result-sub">채팅 11 · 전화 4 · 클릭 4,356회 · 단골 22명</p>
           </li>
-          <li class="result-card" data-industry="living">
+          <li class="result-card" data-media="daangn" data-industry="living">
             <p class="result-tag">매트리스 · 홈케어</p>
             <h3>비치움 강북에이스</h3>
             <strong class="result-key">클릭률 2.5%</strong>
             <p class="result-sub">클릭당 비용 109원 · 채팅 문의 8건 · 단골 22명</p>
           </li>
-          <li class="result-card" data-industry="living">
+          <li class="result-card" data-media="daangn" data-industry="living">
             <p class="result-tag">청소 서비스</p>
             <h3>새로봄크린</h3>
             <strong class="result-key">클릭당 비용 109원</strong>
             <p class="result-sub">클릭 1,821회 · 채팅·전화 문의 6건 · 단골 11명</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">자동차 · 타이어</p>
             <h3>나병철타이어</h3>
             <strong class="result-key">상담 문의 10건</strong>
             <p class="result-sub">채팅 8 · 전화 2 · 클릭당 비용 134원</p>
           </li>
-          <li class="result-card" data-industry="health">
+          <li class="result-card" data-media="daangn" data-industry="health">
             <p class="result-tag">헬스 · PT</p>
             <h3>DY FIT 잠실새내</h3>
             <strong class="result-key">클릭 1,235회</strong>
             <p class="result-sub">관심 28회 · 쿠폰 다운로드 8회 · 단골 14명</p>
           </li>
-          <li class="result-card" data-industry="shopping">
+          <li class="result-card" data-media="daangn" data-industry="shopping">
             <p class="result-tag">수산물 · 건어물</p>
             <h3>해미읍성 건어물</h3>
             <strong class="result-key">상품 주문 2건</strong>
             <p class="result-sub">주문금액 71,400원 · 클릭당 비용 111원 · 단골 18명</p>
           </li>
-          <li class="result-card" data-industry="education">
+          <li class="result-card" data-media="daangn" data-industry="education">
             <p class="result-tag">학원 · 영어</p>
             <h3>링키영어 아소비 도래울학원</h3>
             <strong class="result-key">도달 37,391명</strong>
             <p class="result-sub">클릭 874회 · 채팅·전화 문의 4건 · 단골 8명</p>
           </li>
-          <li class="result-card" data-industry="shopping">
+          <li class="result-card" data-media="daangn" data-industry="shopping">
             <p class="result-tag">식품 브랜드</p>
             <h3>마이미소 포이에마</h3>
             <strong class="result-key">도달 450,578명</strong>
             <p class="result-sub">클릭 11,212회 · 관심 226회 · 상담 문의 32건 (채팅 27 · 전화 5) · 단골 51명</p>
           </li>
-          <li class="result-card" data-industry="shopping">
+          <li class="result-card" data-media="daangn" data-industry="shopping">
             <p class="result-tag">생활용품 자사몰</p>
             <h3>비움연구소</h3>
             <strong class="result-key">단골 43명</strong>
             <p class="result-sub">채팅 문의 11건 · 쿠폰 다운로드 31회 · 클릭 1,516회</p>
           </li>
-          <li class="result-card" data-industry="shopping">
+          <li class="result-card" data-media="daangn" data-industry="shopping">
             <p class="result-tag">한복</p>
             <h3>아름한복</h3>
             <strong class="result-key">채팅 문의 9건</strong>
             <p class="result-sub">클릭률 2.36% · 클릭당 비용 110원 · 관심 25회</p>
           </li>
-          <li class="result-card" data-industry="vehicle">
+          <li class="result-card" data-media="daangn" data-industry="vehicle">
             <p class="result-tag">렌터카</p>
             <h3>제이렌트카 (이재훈)</h3>
             <strong class="result-key">리드폼 잠재고객 4건</strong>
             <p class="result-sub">채팅 4 · 전화 1 · 클릭률 2.79%</p>
           </li>
-          <li class="result-card" data-industry="restaurant">
+          <li class="result-card" data-media="daangn" data-industry="restaurant">
             <p class="result-tag">음식점 · 주점</p>
             <h3>당나발포차</h3>
             <strong class="result-key">당근 광고 운영 사례</strong>
             <p class="result-sub">당근 전문가모드 캠페인 세팅 및 운영</p>
             <p class="result-period">조회 가능 기간(최근 13개월) 이전 운영</p>
           </li>
-          <li class="result-card" data-industry="living">
+          <li class="result-card" data-media="daangn" data-industry="living">
             <p class="result-tag">배관 설비</p>
             <h3>솔로몬 하수배관고압세척</h3>
             <strong class="result-key">당근 광고 운영 사례</strong>
@@ -534,7 +541,7 @@
             <p class="result-period">조회 가능 기간(최근 13개월) 이전 운영</p>
           </li>
         </ul>
-        <p class="reference-empty" data-reference-empty hidden>선택한 업종의 사례가 없습니다.</p>
+        <p class="reference-empty" data-reference-empty hidden>선택한 조건의 사례가 없습니다.</p>
 
         <p class="reference-note">
           성과 수치는 당근 전문가모드 실제 운영 화면 및 당근 업체 프로필 기준이며(운영 성과는 2025.12.01–2026.12.03, 비용 VAT 포함 · 업체 프로필 단골 수는 2026.12 조회 기준), 업종·지역·예산에 따라 결과는 달라질 수 있습니다. 이미지 속 프로모션 조건은 현재와 다를 수 있습니다.
