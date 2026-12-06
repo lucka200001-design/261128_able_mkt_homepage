@@ -6,5 +6,21 @@
     "scope": "bugfix",
     "status": "complete",
     "request": "f5bb5d5c"
+  },
+  {
+    "uuid": "01a24b34-4c2f-77b1-95ae-f3eff03a96f9",
+    "slug": "reference-industry-filte",
+    "dirName": "261206-reference-industry-filte",
+    "scope": "express",
+    "status": "complete",
+    "request": "f9508591"
+  },
+  {
+    "uuid": "01a24b80-9429-786a-815d-bb6c19743961",
+    "slug": "filter-single-select",
+    "dirName": "261206-filter-single-select",
+    "scope": "express",
+    "status": "complete",
+    "request": "3faccce3"
   }
 ]

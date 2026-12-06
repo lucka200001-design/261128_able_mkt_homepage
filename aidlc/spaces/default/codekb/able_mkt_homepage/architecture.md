@@ -1,152 +1,263 @@
-# 아키텍처 — able_mkt_homepage
+# Architecture
 
 ## Architecture Analysis
 
 ### System Overview
 
-빌드 단계가 없는 단일 페이지 정적 웹사이트이다. 브라우저가 GitHub Pages(프로젝트 메모리 기준)에서 `index.html`을 받고, 그 문서가 `style.css`, `script.js`, `assets/` 이미지를 상대 경로로 불러온다. 외부 의존은 Google Fonts(CSS `@import`)와 당근 업체 프로필 외부 링크 하나뿐이다. 서버 측 로직, 데이터베이스, API, 폼 제출은 없다.
+서버, 빌드, 데이터 저장소가 없는 **정적 단일 페이지 웹사이트**다. 브라우저가 `index.html` 하나를 받아 `style.css`, `script.js`, `assets/`의 이미지 8개, 그리고 Google Fonts를 불러온다. 페이지의 모든 문구와 레퍼런스 데이터는 `index.html`에 직접 적혀 있다.
 
 ### Architectural Style
 
-**정적 모놀리식 단일 페이지(Static single-page site)**. 근거:
+**정적 사이트(서버리스 호스팅, 프레임워크 없음)**. 근거:
 
-- HTML 문서 1개(`index.html`)에 모든 콘텐츠가 하드코딩됨 — 템플릿 엔진·CMS·데이터 파일 없음
-- 스타일시트 1개, 스크립트 1개, 모듈 시스템 없음(`<script src="script.js" defer>`, `import`/`export` 없음)
-- 섹션 간 이동은 같은 문서 내 앵커(`#about` 등)와 `scroll-behavior: smooth`로 처리 — 클라이언트 라우팅 없음
-- JS는 점진적 향상(progressive enhancement) 역할만 함: 모바일 메뉴 토글, 연도 표기
+- 패키지 매니페스트, 빌드 설정, 번들러가 없다.
+- `script.js`는 `import`/`export`, `fetch`, 저장소 API를 쓰지 않는다.
+- 배포는 GitHub Pages가 `main` 브랜치의 파일을 그대로 서빙한다.
+
+관심사는 파일 단위로 나뉜다: 구조와 콘텐츠(`index.html`), 표현(`style.css`), 동작(`script.js`), 미디어(`assets/`).
 
 ### Component Relationships
 
 ```mermaid
-flowchart LR
-    Browser["브라우저"] -->|"GET /"| Pages["GitHub Pages (main 브랜치)"]
-    Pages --> HTML["index.html"]
-    HTML -->|"link rel=stylesheet"| CSS["style.css"]
-    HTML -->|"script defer"| JS["script.js"]
-    HTML -->|"img src"| Assets["assets/ 이미지 6개"]
-    CSS -->|"@import"| Fonts["Google Fonts (DM Sans, Noto Sans KR)"]
-    JS -->|"querySelector / classList"| HTML
-    HTML -->|"tel: 링크"| Phone["전화 앱"]
-    HTML -->|"외부 링크 target=_blank"| Daangn["당근 업체 프로필"]
+flowchart TD
+    Visitor["방문자 브라우저"]
+    Pages["GitHub Pages (main 브랜치)"]
+    Html["index.html (구조 + 콘텐츠)"]
+    Css["style.css (스타일)"]
+    Js["script.js (동작)"]
+    Assets["assets/ (이미지 8개)"]
+    Fonts["Google Fonts"]
+    Daangn["당근 업체 프로필"]
+    Phone["전화 앱 (tel:)"]
+    Address["주소의 industry 파라미터"]
+
+    Visitor -->|"HTTPS 요청"| Pages
+    Pages --> Html
+    Html -->|"link rel=stylesheet"| Css
+    Html -->|"script defer"| Js
+    Html -->|"img loading=lazy"| Assets
+    Css -->|"@import"| Fonts
+    Js -->|"DOM 선택자, 상태 클래스, hidden 속성"| Html
+    Js -->|"읽기와 replaceState 쓰기"| Address
+    Html -->|"외부 링크"| Daangn
+    Html -->|"tel: 링크"| Phone
 ```
 
-<!-- 텍스트 대체: 브라우저 → GitHub Pages → index.html. index.html은 style.css(스타일시트 링크), script.js(defer 스크립트), assets/ 이미지 6개(img)를 불러온다. style.css는 Google Fonts를 @import한다. script.js는 index.html의 DOM을 조작한다. index.html의 tel: 링크는 전화 앱으로, 외부 링크는 당근 업체 프로필로 연결된다. -->
+<!-- Text fallback: 방문자 브라우저가 GitHub Pages에서 index.html을 받는다. index.html은 style.css(link), script.js(script defer), assets/ 이미지(img lazy)를 불러온다. style.css는 @import로 Google Fonts를 불러온다. script.js는 DOM 선택자, 상태 클래스, hidden 속성으로 index.html의 요소를 조작하고, 주소의 industry 파라미터를 읽고 history.replaceState로 쓴다. index.html에는 당근 업체 프로필로 가는 외부 링크와 전화 앱을 여는 tel: 링크가 있다. -->
 
-페이지 내부 영역 구성:
+### 페이지 구조
 
 ```mermaid
-flowchart TB
-    Header["site-header (로고, 내비게이션, 메뉴 버튼)"]
-    Hero["hero (메인 카피, CTA 2개)"]
-    About["about (#about)"]
-    Services["services (#services: 카드 3개 + service-feature + CTA)"]
-    References["references (#references: 카드 5개 + reference-note)"]
-    Contact["contact (#contact: 전화 카드)"]
-    Footer["site-footer (전화, 저작권 연도)"]
-    Header --> Hero --> About --> Services --> References --> Contact --> Footer
-    Header -.->|"앵커 링크"| About
-    Header -.->|"앵커 링크"| Services
-    Header -.->|"앵커 링크"| References
-    Header -.->|"앵커 링크"| Contact
-    Hero -.->|"CTA"| References
-    Services -.->|"CTA"| Contact
+flowchart TD
+    Body["body"]
+    Header["header.site-header"]
+    Main["main"]
+    Footer["footer.site-footer"]
+    Hero["section.hero"]
+    About["section#about"]
+    Services["section#services"]
+    References["section#references"]
+    Contact["section#contact"]
+    Filter["div.industry-filter"]
+    Chips["div.industry-chips (칩 12개는 스크립트가 생성)"]
+    Count["p.industry-count"]
+    RefGrid["div.reference-grid"]
+    RefCard["article.reference-card x 6"]
+    Results["div.results"]
+    ResultsHead["div.results-head"]
+    ResultsGrid["ul.results-grid"]
+    ResultCard["li.result-card x 47"]
+    ResultsEmpty["p.results-empty"]
+    Note["p.reference-note"]
+
+    Body --> Header
+    Body --> Main
+    Body --> Footer
+    Main --> Hero
+    Main --> About
+    Main --> Services
+    Main --> References
+    Main --> Contact
+    References --> Filter
+    Filter --> Chips
+    Filter --> Count
+    References --> RefGrid
+    RefGrid --> RefCard
+    References --> Results
+    Results --> ResultsHead
+    Results --> ResultsGrid
+    ResultsGrid --> ResultCard
+    Results --> ResultsEmpty
+    References --> Note
 ```
 
-<!-- 텍스트 대체: 문서 순서는 site-header → hero → about → services → references → contact → site-footer. 헤더 메뉴는 about/services/references/contact로 앵커 이동하고, 히어로 CTA는 references로, 서비스 CTA는 contact로 이동한다. -->
+<!-- Text fallback: body 아래에 header.site-header, main, footer.site-footer가 있다. main에는 section.hero, section#about, section#services, section#references, section#contact가 순서대로 있다. section#references 안에는 div.industry-filter(div.industry-chips와 p.industry-count, 칩 12개는 스크립트가 만든다), div.reference-grid(article.reference-card 6개), div.results(div.results-head, ul.results-grid와 그 안의 li.result-card 47개, p.results-empty), p.reference-note가 있다. -->
 
 ### Data Flow
 
-- 콘텐츠 데이터(서비스 설명, 레퍼런스 수치, 연락처)는 `index.html`에 정적으로 들어 있으며 런타임에 외부에서 가져오지 않는다.
-- 런타임에 바뀌는 값은 하나: `script.js`가 `new Date().getFullYear()` 결과를 `#current-year`에 기록한다.
-- UI 상태는 하나: 모바일 메뉴 열림 여부. 진실의 원천은 `.menu-toggle`의 `aria-expanded` 속성이고, `.navigation.is-open` 클래스가 이를 따라간다.
-- 사용자 데이터 수집·저장·전송 없음(쿠키, `localStorage`, 분석 스크립트, 폼 모두 없음).
+서버와 오가는 데이터는 없다. 모든 콘텐츠는 작성 시점에 `index.html`에 고정된다.
+
+1. 운영자가 당근 광고 관리 화면과 업체 프로필에서 수치를 확인한다.
+2. `index.html`에 카드 마크업을 손으로 추가하거나 고치고(큰 업종 값 `data-industry` 포함), 필요하면 이미지를 `assets/`에 넣는다.
+3. `main`에 push하면 GitHub Pages가 1~2분 안에 반영한다.
+4. 방문자 브라우저는 받은 HTML을 표시한다. `script.js`가 바꾸는 것은 푸터 연도, 메뉴 열림 상태, 슬라이더 위치, 그리고 업종 필터가 다루는 값(칩 생성, 카드 태그 표기, 카드 숨김, 개수 문구)이다.
+
+브라우저에 저장되는 상태는 없다(쿠키, `localStorage` 미사용). 화면 상태는 다음 두 곳에 있다.
+
+- DOM의 속성과 클래스: `aria-expanded`, `.is-open`, `.is-active`, 버튼의 `disabled`, 슬라이더의 `scrollLeft`, 칩의 `aria-pressed`, 카드와 그리드의 `hidden`.
+- **주소의 `?industry=` 파라미터**: 고른 업종의 식별자 목록. 페이지에서 유일하게 새로 고침과 공유를 넘어 이어지는 상태다. 필터 스크립트 안의 `selectedIds`(Set)가 원본이고, 주소는 그 사본이다.
+
+업종 필터 안의 흐름은 한 방향이다: 칩 클릭 또는 주소 읽기 → `selectedIds` 변경 → `render()`가 칩, 카드, 개수 문구를 다시 맞춤 → `writeSelectionToAddress()`가 주소에 반영.
 
 ### Key Design Decisions
 
-코드에서 관찰되는 결정과 그 함의이다. 결정 배경은 코드에 기록되어 있지 않으므로 대안 비교는 **[가정]** 수준의 분석이다.
-
-| 결정 | 함의 | 고려 가능했던 대안 **[가정]** |
+| 결정 | 근거 (코드) | 영향 |
 |---|---|---|
-| 빌드 없는 순수 HTML/CSS/JS | 의존성·빌드 실패 위험 없음, 누구나 수정 가능. 대신 콘텐츠 중복(전화번호 3회 등)을 구조적으로 줄일 수단이 없음 | 정적 사이트 생성기(Eleventy/Astro 등), 노코드 빌더 |
-| 콘텐츠를 HTML에 하드코딩 | 레퍼런스 추가 시 HTML 블록 복사가 필요. 수치 변경 이력은 git 커밋으로만 추적됨 | JSON/Markdown 데이터 파일 + 렌더링 |
-| 전화(`tel:`)만으로 전환 | 서버·개인정보 처리 부담 없음. 모바일 외 환경에서는 전환 수단이 약함 | 문의 폼(외부 폼 서비스), 카카오톡 채널 링크 |
-| 모바일 메뉴를 CSS `display:none` + JS 토글로 구현 | 단순함. JS 비활성 시 모바일 메뉴 접근 불가 | `<details>` 기반 무JS 메뉴, `:target` 기법 |
-| GitHub Pages `main` 직접 배포 | 푸시가 곧 운영 반영 — 검증 단계 없음 | Actions 워크플로로 링크·HTML 검사 후 배포 |
-
-보안·컴플라이언스 관점: 서버 코드와 사용자 입력이 없어 공격 표면이 매우 작다. 외부 링크는 `rel="noopener"`로 처리되어 있다. 레퍼런스 성과 수치와 고객 후기 이미지는 광고 표기의 정확성 문제가 될 수 있으므로, 수치는 실제 리포트 기준으로만 기재하고 기준 시점을 밝히는 프로젝트 규칙(DECIDED)이 이를 다룬다.
+| 빌드 없는 순수 HTML/CSS/JS | 매니페스트·설정 파일 없음 | 누구나 파일만 고쳐 배포할 수 있다. 반복 마크업을 줄일 템플릿 수단은 없다. |
+| 콘텐츠를 마크업에 직접 기입 | `index.html` 124–543행 | 카드 추가가 단순하다. |
+| 카드의 큰 업종을 `data-industry` 속성으로 구조화 | `index.html` 125–536행(53곳), `script.js` 82–85행 | 필터가 표시 문구가 아닌 통제된 값 11가지를 읽는다. 값이 없거나 틀리면 `etc`로 묶여 카드가 사라지지 않는다. |
+| 업종의 식별자·이름·순서를 스크립트 한 곳에서 정의 | `script.js` 59–71행 | 칩과 태그 표기가 한 목록을 따른다. 식별자는 공유된 주소에 쓰이므로 바꾸지 않는다. |
+| 칩은 스크립트가 만들고 필터 뿌리는 `hidden`으로 시작 | `index.html` 120행, `script.js` 208–220, 227행 | 스크립트가 실행되지 않으면 필터가 보이지 않고 카드 53개가 그대로 다 보인다. |
+| 숨김은 `hidden` 속성 + `[hidden] { display: none !important }` | `style.css` 319–321행, `script.js` 179, 186–187행 | `.result-card`의 `display: flex`와 그리드 규칙에 관계없이 숨겨진다. 페이지 전체의 `hidden`에 적용되는 전역 규칙이다. |
+| 선택 상태를 주소에 `replaceState`로 남김 | `script.js` 142–163행 | 공유와 새로 고침에 선택이 유지된다. 뒤로 가기 기록은 쌓이지 않는다. |
+| 여러 업종을 동시에 선택(Set, 쉼표 목록) | `script.js` 92, 144, 155, 196–202행 | 선택 개수에 대한 전제가 상태, 토글, 주소 형식에 걸쳐 있다. |
+| data 속성으로 동작 대상 표시 | `data-slider`, `data-industry-filter`, `data-industry-chips`, `data-industry-count`, `data-results-empty` | 동작이 필요한 요소만 마크업에서 선언하고 스크립트는 요소별로 초기화한다. |
+| 상태는 `is-` 접두 클래스와 ARIA 속성으로 표현 | `.is-open`, `.is-active`, `aria-expanded`, `aria-pressed` | 스타일과 접근성 상태가 한 곳에서 관리된다. 눌린 칩의 모양도 `[aria-pressed="true"]` 선택자에 걸려 있다. |
+| CSS scroll-snap 기반 슬라이더 | `style.css` 453–479행, `script.js` 37–39행 | 스크립트 없이도 좌우로 넘길 수 있고, 스크립트는 버튼·점 표시만 보탠다. |
+| CSS Grid + 미디어 쿼리 반응형 | `style.css` 395, 608, 744–844행 | 열 수가 화면 폭에 따라 4→3→2→1(성과 카드), 3→1(대표 카드)로 바뀐다. |
+| 스타일시트와 스크립트 모두 버전 쿼리로 캐시 무효화 | `index.html` 11–12행 (`?v=20261206a`) | 변경할 때 두 값을 손으로 올려야 새 파일이 쓰인다. |
 
 ### Improvement Opportunities
 
-- 대용량 이미지(`assets/ablebio-social-card.png` 약 2.3MB) 최적화 및 `<img>` `width`/`height` 지정
-- 웹폰트를 `@import` 대신 `<link rel="preconnect">` + `<link rel="stylesheet">`로 로드
-- JS 비활성 환경에서도 모바일 메뉴 접근 가능하도록 개선, Escape 키로 닫기
-- Open Graph 메타·파비콘·`canonical` 추가
-- 최소한의 자동 검사(HTML 유효성, 링크 확인)를 배포 전에 실행
-
-상세 근거는 `code-quality-assessment.md` 참조.
+- `script.js` 상단의 필수 요소 접근에 존재 확인을 넣으면, 한 요소가 빠져도 나머지 동작(필터 포함)이 멈추지 않는다.
+- 필터의 선택 규칙(몇 개까지 고르는지, 주소에 여러 값이 오면 어떻게 여는지)을 한 함수에 모으면 규칙을 바꿀 때 닿는 곳이 줄어든다.
+- "47개 광고주" 문구를 카드 수에서 계산하면 손으로 맞출 값이 하나 줄어든다.
+- 미디어 쿼리를 폭 순서대로 정리하면 `!important`가 필요 없어진다.
+- 링크·마크업 검사 정도의 가벼운 자동 검증이 있으면 `main` 직접 배포의 위험이 줄어든다.
 
 ## Interaction Diagrams
 
-### 1. 페이지 로드
+### 방문자가 레퍼런스를 보고 전화 문의에 이르는 흐름
 
 ```mermaid
 sequenceDiagram
-    participant U as 방문자
-    participant B as 브라우저
-    participant GP as GitHub Pages
-    participant GF as Google Fonts
-    U->>B: 사이트 URL 열기
-    B->>GP: GET index.html
-    GP-->>B: index.html
-    B->>GP: GET style.css
-    B->>GP: GET script.js (defer)
-    GP-->>B: style.css
-    B->>GF: GET css2?family=DM+Sans...Noto+Sans+KR (@import)
-    GF-->>B: 폰트 CSS 및 폰트 파일
-    GP-->>B: script.js
-    B->>B: DOM 파싱 완료 후 script.js 실행
-    B->>B: #current-year에 현재 연도 기록
-    B->>GP: GET assets/* (loading=lazy, 화면 근처 도달 시)
-    GP-->>B: 이미지
+    actor Visitor as 방문자
+    participant Browser as 브라우저
+    participant Pages as GitHub Pages
+    participant Fonts as Google Fonts
+    participant Phone as 전화 앱
+
+    Visitor->>Browser: 홈페이지 주소 입력
+    Browser->>Pages: GET index.html
+    Pages-->>Browser: index.html
+    Browser->>Pages: GET style.css, script.js
+    Pages-->>Browser: 스타일과 스크립트
+    Browser->>Fonts: GET 웹폰트 CSS
+    Fonts-->>Browser: DM Sans, Noto Sans KR
+    Browser->>Browser: script.js 실행 (연도 표기, 메뉴와 슬라이더와 업종 필터 초기화)
+    Visitor->>Browser: 광고주 레퍼런스 보기 버튼 클릭
+    Browser->>Browser: 레퍼런스 섹션으로 부드럽게 스크롤
+    Browser->>Pages: GET assets 이미지 (화면에 가까워질 때 지연 로딩)
+    Pages-->>Browser: 이미지
+    Visitor->>Browser: 업종 칩을 눌러 자기 업종 사례만 열람
+    Visitor->>Browser: 전화 문의 버튼 또는 문의 카드 클릭
+    Browser->>Phone: tel 링크로 전화 걸기
 ```
 
-<!-- 텍스트 대체: 방문자가 URL을 열면 브라우저가 GitHub Pages에서 index.html을 받고, style.css와 script.js(defer)를 요청한다. style.css가 Google Fonts를 @import하여 폰트를 받는다. DOM 파싱 후 script.js가 실행되어 현재 연도를 표기한다. 이미지는 지연 로딩으로 화면 근처에서 요청된다. -->
+<!-- Text fallback: 방문자가 주소를 입력하면 브라우저가 GitHub Pages에서 index.html, style.css, script.js를 받고 Google Fonts에서 웹폰트를 받는다. script.js가 실행되어 연도를 표기하고 메뉴, 슬라이더, 업종 필터를 초기화한다. 방문자가 "광고주 레퍼런스 보기"를 누르면 #references로 스크롤되고, 이미지가 지연 로딩된다. 방문자는 업종 칩을 눌러 자기 업종 사례만 본 뒤 "전화 문의"나 문의 카드를 눌러 전화 앱(tel:+821098144485)을 연다. -->
 
-### 2. 모바일 메뉴 열기·이동·닫기 (화면 폭 700px 이하)
+### 업종 칩 선택 (현재: 여러 개 선택)
 
 ```mermaid
 sequenceDiagram
-    participant U as 방문자
-    participant T as .menu-toggle
-    participant S as script.js
-    participant N as primary-navigation
-    U->>T: 메뉴 버튼 클릭
-    T->>S: click 이벤트
-    S->>T: aria-expanded = "true"
-    S->>N: classList.toggle("is-open", true)
-    N-->>U: 메뉴 표시 (display:flex, column)
-    U->>N: "서비스" 링크 클릭
-    N->>S: click 이벤트 (closest("a") 일치)
-    S->>T: aria-expanded = "false"
-    S->>N: classList.remove("is-open")
-    N-->>U: 메뉴 숨김, #services로 부드럽게 스크롤
+    actor Visitor as 방문자
+    participant Chip as button.industry-chip
+    participant Script as script.js 필터 블록
+    participant Cards as 카드 53개
+    participant Count as p.industry-count
+    participant Address as 주소 표시줄
+
+    Visitor->>Chip: 업종 칩 클릭
+    Chip->>Script: click 이벤트로 toggleSelection(id) 호출
+    Script->>Script: selectedIds에 id가 있으면 빼고 없으면 넣음 (전체 칩이면 모두 비움)
+    Script->>Chip: 모든 칩의 aria-pressed 갱신 (선택이 없으면 전체 칩만 true)
+    Script->>Cards: 고른 업종이 아닌 카드에 hidden 설정
+    Script->>Cards: 대표 카드가 하나도 안 보이면 reference-grid도 hidden
+    Script->>Count: 전체 53개 사례 또는 53개 중 N개 사례
+    Script->>Cards: 슬라이더 트랙에 scroll 이벤트를 보내 버튼과 점 표시 맞춤
+    Script->>Address: replaceState로 industry 값만 교체 (선택이 없으면 제거)
 ```
 
-<!-- 텍스트 대체: 방문자가 메뉴 버튼을 누르면 script.js가 aria-expanded를 true로 바꾸고 내비게이션에 is-open을 붙여 메뉴를 보여준다. 메뉴 안의 링크를 누르면 aria-expanded를 false로 바꾸고 is-open을 제거하며, 브라우저는 해당 앵커로 부드럽게 스크롤한다. -->
+<!-- Text fallback: 방문자가 업종 칩을 누르면 script.js의 toggleSelection(id)가 호출된다. selectedIds(Set)에 그 id가 있으면 빼고 없으면 넣으며, "전체" 칩이면 Set을 비운다. 이어서 render()가 모든 칩의 aria-pressed를 맞추고(선택이 없으면 "전체" 칩만 true), 고른 업종이 아닌 카드에 hidden을 설정하고, 대표 카드가 하나도 보이지 않으면 div.reference-grid도 숨기며, 성과 카드가 하나도 보이지 않으면 p.results-empty를 보인다. 개수 문구는 "전체 53개 사례" 또는 "53개 중 N개 사례"가 된다. 슬라이더 트랙에 scroll 이벤트를 보내 버튼과 점 표시를 실제 위치에 맞춘다. 마지막으로 writeSelectionToAddress()가 history.replaceState로 주소의 industry 값만 바꾸고, 선택이 없으면 그 파라미터를 지운다. -->
 
-### 3. 문의 전환 (핵심 비즈니스 트랜잭션)
+### 업종이 골라진 주소로 열기
 
 ```mermaid
-flowchart LR
-    Visit["방문"] --> HeroCTA{"히어로 CTA 선택"}
-    HeroCTA -->|"광고주 레퍼런스 보기"| Ref["#references 열람"]
-    HeroCTA -->|"전화 문의"| Tel["tel:+821098144485"]
-    Visit --> Svc["#services 열람"]
-    Svc -->|"운영 상담하기 CTA"| Contact["#contact"]
-    Ref --> Contact
-    Contact -->|"전화 카드 클릭"| Tel
-    Visit -->|"푸터 전화번호"| Tel
-    Tel --> Call["담당자 박수현에게 전화 연결"]
+sequenceDiagram
+    actor Visitor as 방문자
+    participant Browser as 브라우저
+    participant Script as script.js 필터 블록
+    participant Section as section#references
+
+    Visitor->>Browser: industry 값이 든 주소 열기
+    Browser->>Script: DOM 파싱 뒤 실행 (defer)
+    Script->>Script: 칩 12개 생성, 카드 태그에 큰 업종 이름 붙임
+    Script->>Browser: 주소에서 industry 값 읽기
+    Script->>Script: 쉼표로 나누고 목록에 있는 식별자만 selectedIds에 넣음
+    Script->>Section: render 실행 후 필터의 hidden 해제
+    alt 유효한 업종이 있고 주소에 해시가 없음
+        Script->>Section: scrollIntoView (instant)
+        Browser->>Script: load 이벤트
+        Script->>Section: 방문자가 아직 움직이지 않았으면 한 번 더 scrollIntoView
+    else 유효한 업종이 없거나 해시가 있음
+        Script->>Section: 위치를 옮기지 않음
+    end
 ```
 
-<!-- 텍스트 대체: 방문자는 히어로에서 레퍼런스 보기 또는 전화 문의를 선택한다. 서비스 섹션의 상담 CTA와 레퍼런스 열람은 문의 섹션으로 이어지고, 문의 섹션의 전화 카드와 푸터 전화번호는 모두 tel:+821098144485로 담당자 전화에 연결된다. 서버로 전송되는 단계는 없다. -->
+<!-- Text fallback: 방문자가 industry 값이 든 주소를 열면 script.js가 DOM 파싱 뒤(defer) 실행된다. 필터 블록은 칩 12개를 만들고 카드 태그에 큰 업종 이름을 붙인 다음, 주소의 industry 값을 쉼표로 나눠 목록에 있는 식별자만 selectedIds에 넣고 render()를 실행한 뒤 필터의 hidden을 푼다. 유효한 업종이 하나 이상 있고 주소에 # 표기가 없으면 section#references로 즉시 이동하고, load 이벤트 때 방문자가 아직 휠, 터치, 키를 쓰지 않았으면 한 번 더 맞춘다(이미지가 늦게 불러와져 위치가 밀리는 것을 보정). 유효한 업종이 없거나 # 표기가 있으면 위치를 옮기지 않는다. -->
+
+### 모바일 메뉴 토글
+
+```mermaid
+sequenceDiagram
+    actor Visitor as 방문자
+    participant Toggle as button.menu-toggle
+    participant Script as script.js
+    participant Nav as nav#primary-navigation
+
+    Visitor->>Toggle: 클릭
+    Toggle->>Script: click 이벤트
+    Script->>Toggle: aria-expanded 값을 반대로 설정
+    Script->>Nav: is-open 클래스 토글
+    Visitor->>Nav: 메뉴 링크 클릭
+    Nav->>Script: click 이벤트 (a 요소 여부 확인)
+    Script->>Toggle: aria-expanded를 false로 설정
+    Script->>Nav: is-open 클래스 제거
+```
+
+<!-- Text fallback: 방문자가 button.menu-toggle을 누르면 script.js가 aria-expanded 값을 반대로 바꾸고 nav#primary-navigation의 is-open 클래스를 토글한다. 방문자가 메뉴 안의 링크를 누르면 script.js가 a 요소인지 확인한 뒤 aria-expanded를 false로 되돌리고 is-open 클래스를 제거한다. -->
+
+### 레퍼런스 이미지 슬라이더
+
+```mermaid
+sequenceDiagram
+    actor Visitor as 방문자
+    participant Btn as slider-prev / slider-next
+    participant Script as script.js
+    participant Track as div.slider-track
+    participant Dots as slider-dots span
+
+    Script->>Track: 초기화 시 슬라이드 수 계산
+    Script->>Btn: 첫 위치에 맞춰 disabled 설정
+    Visitor->>Btn: 다음 버튼 클릭
+    Btn->>Script: click 이벤트
+    Script->>Track: scrollTo(index x clientWidth)
+    Track->>Script: scroll 이벤트
+    Script->>Btn: 처음과 끝에서 disabled 갱신
+    Script->>Dots: 현재 위치 점에 is-active 적용
+    Visitor->>Track: 좌우 화살표 키 또는 터치로 넘기기
+    Track->>Script: keydown 또는 scroll 이벤트
+    Script->>Dots: is-active 갱신
+```
+
+<!-- Text fallback: script.js는 초기화할 때 div.slider-track의 슬라이드 수를 세고 이전/다음 버튼의 disabled 상태를 맞춘다. 방문자가 다음 버튼을 누르면 script.js가 track을 index x clientWidth 위치로 스크롤한다. track의 scroll 이벤트가 오면 script.js가 버튼의 disabled와 점의 is-active를 갱신한다. 좌우 화살표 키나 터치로 넘겨도 같은 방식으로 갱신된다. 업종 필터의 render()도 같은 scroll 이벤트를 보내 이 갱신을 일으킨다. -->
