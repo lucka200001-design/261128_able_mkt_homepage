@@ -75,7 +75,7 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
   const industryIds = industries.map((industry) => industry.id);
 
   const referenceGrid = section.querySelector(".reference-grid");
-  const resultsEmpty = section.querySelector("[data-results-empty]");
+  const referenceEmpty = section.querySelector("[data-reference-empty]");
   const sliderTracks = section.querySelectorAll("[data-slider] .slider-track");
 
   // 업종 값이 비었거나 목록에 없는 카드는 "기타"로 취급한다.
@@ -87,7 +87,6 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
   const cards = Array.from(section.querySelectorAll(".reference-card, .result-card")).map((element) => ({
     element,
     industryId: industryOf(element),
-    isReference: element.classList.contains("reference-card"),
   }));
   // 한 번에 한 업종만 선택된다. null이면 "전체"다.
   let selectedId = null;
@@ -166,8 +165,6 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
   const render = () => {
     const isAll = selectedId === null;
     let visibleCount = 0;
-    let visibleReferenceCount = 0;
-    let visibleResultCount = 0;
 
     chips.forEach((chip) => {
       const id = chip.getAttribute("data-industry-chip");
@@ -180,12 +177,10 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
       card.element.hidden = !isVisible;
       if (!isVisible) return;
       visibleCount += 1;
-      if (card.isReference) visibleReferenceCount += 1;
-      else visibleResultCount += 1;
     });
 
-    if (referenceGrid) referenceGrid.hidden = visibleReferenceCount === 0;
-    if (resultsEmpty) resultsEmpty.hidden = visibleResultCount > 0;
+    if (referenceGrid) referenceGrid.hidden = visibleCount === 0;
+    if (referenceEmpty) referenceEmpty.hidden = visibleCount > 0;
     countLine.textContent = isAll
       ? `전체 ${cards.length}개 사례`
       : `${cards.length}개 중 ${visibleCount}개 사례`;
