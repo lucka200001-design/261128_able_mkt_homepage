@@ -22,5 +22,13 @@
     "scope": "express",
     "status": "complete",
     "request": "3faccce3"
+  },
+  {
+    "uuid": "01a24bb0-38a6-746f-a878-08fa94be9038",
+    "slug": "expert-mode-results",
+    "dirName": "261206-expert-mode-results",
+    "scope": "express",
+    "status": "complete",
+    "request": "62eb688d"
   }
 ]

@@ -58,13 +58,14 @@ flowchart TD
     Services["section#services"]
     References["section#references"]
     Contact["section#contact"]
+    Head["p.eyebrow, h2 광고주 레퍼런스, p.section-lead"]
     Filter["div.industry-filter"]
     Chips["div.industry-chips (칩 12개는 스크립트가 생성)"]
     Count["p.industry-count"]
-    RefGrid["div.reference-grid"]
+    RefGrid["div.reference-grid (묶음 제목 없음)"]
     RefCard["article.reference-card x 6"]
     Results["div.results"]
-    ResultsHead["div.results-head"]
+    ResultsHead["div.results-head (h3 당근 전문가모드 운영 성과, 기간과 광고주 수 문구)"]
     ResultsGrid["ul.results-grid"]
     ResultCard["li.result-card x 47"]
     ResultsEmpty["p.results-empty"]
@@ -78,6 +79,7 @@ flowchart TD
     Main --> Services
     Main --> References
     Main --> Contact
+    References --> Head
     References --> Filter
     Filter --> Chips
     Filter --> Count
@@ -91,7 +93,9 @@ flowchart TD
     References --> Note
 ```
 
-<!-- Text fallback: body 아래에 header.site-header, main, footer.site-footer가 있다. main에는 section.hero, section#about, section#services, section#references, section#contact가 순서대로 있다. section#references 안에는 div.industry-filter(div.industry-chips와 p.industry-count, 칩 12개는 스크립트가 만든다), div.reference-grid(article.reference-card 6개), div.results(div.results-head, ul.results-grid와 그 안의 li.result-card 47개, p.results-empty), p.reference-note가 있다. -->
+<!-- Text fallback: body 아래에 header.site-header, main, footer.site-footer가 있다. main에는 section.hero, section#about, section#services, section#references, section#contact가 순서대로 있다. section#references 안에는 머리말(p.eyebrow, h2 "광고주 레퍼런스", p.section-lead), div.industry-filter(div.industry-chips와 p.industry-count, 칩 12개는 스크립트가 만든다), 묶음 제목이 없는 div.reference-grid(article.reference-card 6개), div.results(h3 "당근 전문가모드 운영 성과"와 기간·광고주 수 문구가 든 div.results-head, ul.results-grid와 그 안의 li.result-card 47개, p.results-empty), p.reference-note가 순서대로 있다. -->
+
+레퍼런스 섹션의 두 묶음(`div.reference-grid`, `div.results`)은 마크업에서 형제 요소로 떨어져 있고 스타일 규칙도 따로다. 둘을 한 번에 다루는 것은 업종 필터 스크립트뿐이다. 두 묶음의 차이는 `code-structure.md`의 "두 묶음 비교"에 있다.
 
 ### Data Flow
 
@@ -105,9 +109,9 @@ flowchart TD
 브라우저에 저장되는 상태는 없다(쿠키, `localStorage` 미사용). 화면 상태는 다음 두 곳에 있다.
 
 - DOM의 속성과 클래스: `aria-expanded`, `.is-open`, `.is-active`, 버튼의 `disabled`, 슬라이더의 `scrollLeft`, 칩의 `aria-pressed`, 카드와 그리드의 `hidden`.
-- **주소의 `?industry=` 파라미터**: 고른 업종의 식별자 목록. 페이지에서 유일하게 새로 고침과 공유를 넘어 이어지는 상태다. 필터 스크립트 안의 `selectedIds`(Set)가 원본이고, 주소는 그 사본이다.
+- **주소의 `?industry=` 파라미터**: 고른 업종의 식별자 하나. 페이지에서 유일하게 새로 고침과 공유를 넘어 이어지는 상태다. 필터 스크립트 안의 `selectedId`(식별자 문자열 또는 `null`)가 원본이고, 주소는 그 사본이다.
 
-업종 필터 안의 흐름은 한 방향이다: 칩 클릭 또는 주소 읽기 → `selectedIds` 변경 → `render()`가 칩, 카드, 개수 문구를 다시 맞춤 → `writeSelectionToAddress()`가 주소에 반영.
+업종 필터 안의 흐름은 한 방향이다: 칩 클릭 또는 주소 읽기 → `selectedId` 변경 → `render()`가 칩, 카드, 개수 문구를 다시 맞춤 → `writeSelectionToAddress()`가 주소에 반영.
 
 ### Key Design Decisions
 
@@ -115,23 +119,26 @@ flowchart TD
 |---|---|---|
 | 빌드 없는 순수 HTML/CSS/JS | 매니페스트·설정 파일 없음 | 누구나 파일만 고쳐 배포할 수 있다. 반복 마크업을 줄일 템플릿 수단은 없다. |
 | 콘텐츠를 마크업에 직접 기입 | `index.html` 124–543행 | 카드 추가가 단순하다. |
+| 레퍼런스를 형식이 다른 두 묶음으로 나눔 | `index.html` 124–248행(`div.reference-grid`), 250–545행(`div.results`), `style.css` 395–590, 592–669행 | 이미지가 있는 사례는 크게, 수치만 있는 사례는 촘촘하게 보인다. 묶음 사이에 요소·제목 단계·태그 형식·수치 형식·열 수가 모두 달라, 카드를 옮기거나 한 목록으로 합치려면 마크업과 스타일을 함께 바꿔야 한다. |
 | 카드의 큰 업종을 `data-industry` 속성으로 구조화 | `index.html` 125–536행(53곳), `script.js` 82–85행 | 필터가 표시 문구가 아닌 통제된 값 11가지를 읽는다. 값이 없거나 틀리면 `etc`로 묶여 카드가 사라지지 않는다. |
 | 업종의 식별자·이름·순서를 스크립트 한 곳에서 정의 | `script.js` 59–71행 | 칩과 태그 표기가 한 목록을 따른다. 식별자는 공유된 주소에 쓰이므로 바꾸지 않는다. |
-| 칩은 스크립트가 만들고 필터 뿌리는 `hidden`으로 시작 | `index.html` 120행, `script.js` 208–220, 227행 | 스크립트가 실행되지 않으면 필터가 보이지 않고 카드 53개가 그대로 다 보인다. |
-| 숨김은 `hidden` 속성 + `[hidden] { display: none !important }` | `style.css` 319–321행, `script.js` 179, 186–187행 | `.result-card`의 `display: flex`와 그리드 규칙에 관계없이 숨겨진다. 페이지 전체의 `hidden`에 적용되는 전역 규칙이다. |
-| 선택 상태를 주소에 `replaceState`로 남김 | `script.js` 142–163행 | 공유와 새로 고침에 선택이 유지된다. 뒤로 가기 기록은 쌓이지 않는다. |
-| 여러 업종을 동시에 선택(Set, 쉼표 목록) | `script.js` 92, 144, 155, 196–202행 | 선택 개수에 대한 전제가 상태, 토글, 주소 형식에 걸쳐 있다. |
+| 칩은 스크립트가 만들고 필터 뿌리는 `hidden`으로 시작 | `index.html` 120행, `script.js` 210–222, 229행 | 스크립트가 실행되지 않으면 필터가 보이지 않고 카드 53개가 그대로 다 보인다. |
+| 숨김은 `hidden` 속성 + `[hidden] { display: none !important }` | `style.css` 319–321행, `script.js` 180, 187–188행 | `.result-card`의 `display: flex`와 그리드 규칙에 관계없이 숨겨진다. 페이지 전체의 `hidden`에 적용되는 전역 규칙이다. |
+| 필터가 두 묶음을 한 배열로 다루되 빈 상태는 묶음별로 처리 | `script.js` 87–91, 187–188행 | 카드 숨김과 개수 문구는 묶음 구조와 무관하다. 빈 상태 처리(`.reference-grid` 숨김, `[data-results-empty]` 표시)만 묶음 구조에 묶여 있다. |
+| 선택 상태를 주소에 `replaceState`로 남김 | `script.js` 144–164행 | 공유와 새로 고침에 선택이 유지된다. 뒤로 가기 기록은 쌓이지 않는다. |
+| 한 번에 한 업종만 선택(`selectedId` 하나, 주소 값 하나) | `script.js` 93, 144–148, 156, 198–204행 | 선택 규칙이 `selectIndustry` 한 함수에 모여 있다. 여러 값이 든 예전 주소는 칩 순서상 가장 앞의 업종으로 연다. |
 | data 속성으로 동작 대상 표시 | `data-slider`, `data-industry-filter`, `data-industry-chips`, `data-industry-count`, `data-results-empty` | 동작이 필요한 요소만 마크업에서 선언하고 스크립트는 요소별로 초기화한다. |
 | 상태는 `is-` 접두 클래스와 ARIA 속성으로 표현 | `.is-open`, `.is-active`, `aria-expanded`, `aria-pressed` | 스타일과 접근성 상태가 한 곳에서 관리된다. 눌린 칩의 모양도 `[aria-pressed="true"]` 선택자에 걸려 있다. |
 | CSS scroll-snap 기반 슬라이더 | `style.css` 453–479행, `script.js` 37–39행 | 스크립트 없이도 좌우로 넘길 수 있고, 스크립트는 버튼·점 표시만 보탠다. |
 | CSS Grid + 미디어 쿼리 반응형 | `style.css` 395, 608, 744–844행 | 열 수가 화면 폭에 따라 4→3→2→1(성과 카드), 3→1(대표 카드)로 바뀐다. |
-| 스타일시트와 스크립트 모두 버전 쿼리로 캐시 무효화 | `index.html` 11–12행 (`?v=20261206a`) | 변경할 때 두 값을 손으로 올려야 새 파일이 쓰인다. |
+| 스타일시트와 스크립트 모두 버전 쿼리로 캐시 무효화 | `index.html` 11–12행 (`style.css?v=20261206a`, `script.js?v=20261206b`) | 변경할 때 해당 값을 손으로 올려야 새 파일이 쓰인다. |
 
 ### Improvement Opportunities
 
 - `script.js` 상단의 필수 요소 접근에 존재 확인을 넣으면, 한 요소가 빠져도 나머지 동작(필터 포함)이 멈추지 않는다.
-- 필터의 선택 규칙(몇 개까지 고르는지, 주소에 여러 값이 오면 어떻게 여는지)을 한 함수에 모으면 규칙을 바꿀 때 닿는 곳이 줄어든다.
 - "47개 광고주" 문구를 카드 수에서 계산하면 손으로 맞출 값이 하나 줄어든다.
+- 기준 기간이 두 곳(`index.html` 253, 548행)에 따로 적혀 있다. 한 곳으로 모으면 어긋날 일이 없다.
+- 필터의 빈 상태 처리를 묶음 구조가 아닌 "보이는 카드 수"에만 묶으면 묶음 배치를 바꿀 때 스크립트가 닿지 않는다.
 - 미디어 쿼리를 폭 순서대로 정리하면 `!important`가 필요 없어진다.
 - 링크·마크업 검사 정도의 가벼운 자동 검증이 있으면 `main` 직접 배포의 위험이 줄어든다.
 
@@ -159,36 +166,38 @@ sequenceDiagram
     Browser->>Browser: 레퍼런스 섹션으로 부드럽게 스크롤
     Browser->>Pages: GET assets 이미지 (화면에 가까워질 때 지연 로딩)
     Pages-->>Browser: 이미지
+    Visitor->>Browser: 대표 레퍼런스 카드 6개를 본 뒤 아래로 내려 운영 성과 카드 47개 열람
     Visitor->>Browser: 업종 칩을 눌러 자기 업종 사례만 열람
     Visitor->>Browser: 전화 문의 버튼 또는 문의 카드 클릭
     Browser->>Phone: tel 링크로 전화 걸기
 ```
 
-<!-- Text fallback: 방문자가 주소를 입력하면 브라우저가 GitHub Pages에서 index.html, style.css, script.js를 받고 Google Fonts에서 웹폰트를 받는다. script.js가 실행되어 연도를 표기하고 메뉴, 슬라이더, 업종 필터를 초기화한다. 방문자가 "광고주 레퍼런스 보기"를 누르면 #references로 스크롤되고, 이미지가 지연 로딩된다. 방문자는 업종 칩을 눌러 자기 업종 사례만 본 뒤 "전화 문의"나 문의 카드를 눌러 전화 앱(tel:+821098144485)을 연다. -->
+<!-- Text fallback: 방문자가 주소를 입력하면 브라우저가 GitHub Pages에서 index.html, style.css, script.js를 받고 Google Fonts에서 웹폰트를 받는다. script.js가 실행되어 연도를 표기하고 메뉴, 슬라이더, 업종 필터를 초기화한다. 방문자가 "광고주 레퍼런스 보기"를 누르면 #references로 스크롤되고, 이미지가 지연 로딩된다. 방문자는 대표 레퍼런스 카드 6개를 먼저 보고 아래로 내려가 운영 성과 카드 47개를 본다. 업종 칩을 눌러 자기 업종 사례만 본 뒤 "전화 문의"나 문의 카드를 눌러 전화 앱(tel:+821098144485)을 연다. -->
 
-### 업종 칩 선택 (현재: 여러 개 선택)
+### 업종 칩 선택 (한 번에 한 업종)
 
 ```mermaid
 sequenceDiagram
     actor Visitor as 방문자
     participant Chip as button.industry-chip
     participant Script as script.js 필터 블록
-    participant Cards as 카드 53개
+    participant Cards as 카드 53개 (대표 6 + 성과 47)
     participant Count as p.industry-count
     participant Address as 주소 표시줄
 
     Visitor->>Chip: 업종 칩 클릭
-    Chip->>Script: click 이벤트로 toggleSelection(id) 호출
-    Script->>Script: selectedIds에 id가 있으면 빼고 없으면 넣음 (전체 칩이면 모두 비움)
+    Chip->>Script: click 이벤트로 selectIndustry(id) 호출
+    Script->>Script: 전체 칩이거나 이미 고른 칩이면 selectedId를 null로, 아니면 누른 업종으로 바꿈
     Script->>Chip: 모든 칩의 aria-pressed 갱신 (선택이 없으면 전체 칩만 true)
-    Script->>Cards: 고른 업종이 아닌 카드에 hidden 설정
-    Script->>Cards: 대표 카드가 하나도 안 보이면 reference-grid도 hidden
+    Script->>Cards: 고른 업종이 아닌 카드에 hidden 설정 (두 묶음 모두)
+    Script->>Cards: 보이는 대표 카드가 0이면 reference-grid도 hidden
+    Script->>Cards: 보이는 성과 카드가 0이면 results-empty 표시
     Script->>Count: 전체 53개 사례 또는 53개 중 N개 사례
     Script->>Cards: 슬라이더 트랙에 scroll 이벤트를 보내 버튼과 점 표시 맞춤
     Script->>Address: replaceState로 industry 값만 교체 (선택이 없으면 제거)
 ```
 
-<!-- Text fallback: 방문자가 업종 칩을 누르면 script.js의 toggleSelection(id)가 호출된다. selectedIds(Set)에 그 id가 있으면 빼고 없으면 넣으며, "전체" 칩이면 Set을 비운다. 이어서 render()가 모든 칩의 aria-pressed를 맞추고(선택이 없으면 "전체" 칩만 true), 고른 업종이 아닌 카드에 hidden을 설정하고, 대표 카드가 하나도 보이지 않으면 div.reference-grid도 숨기며, 성과 카드가 하나도 보이지 않으면 p.results-empty를 보인다. 개수 문구는 "전체 53개 사례" 또는 "53개 중 N개 사례"가 된다. 슬라이더 트랙에 scroll 이벤트를 보내 버튼과 점 표시를 실제 위치에 맞춘다. 마지막으로 writeSelectionToAddress()가 history.replaceState로 주소의 industry 값만 바꾸고, 선택이 없으면 그 파라미터를 지운다. -->
+<!-- Text fallback: 방문자가 업종 칩을 누르면 script.js의 selectIndustry(id)가 호출된다. "전체" 칩이거나 이미 고른 칩이면 selectedId를 null로, 그 밖에는 누른 업종 하나로 바꾼다(바뀌는 것이 없으면 아무 일도 하지 않는다). 이어서 render()가 모든 칩의 aria-pressed를 맞추고(선택이 없으면 "전체" 칩만 true), 두 묶음의 카드 53개 중 고른 업종이 아닌 카드에 hidden을 설정하고, 보이는 대표 카드가 0이면 div.reference-grid도 숨기며, 보이는 성과 카드가 0이면 p.results-empty를 보인다. 개수 문구는 "전체 53개 사례" 또는 "53개 중 N개 사례"가 된다. 슬라이더 트랙에 scroll 이벤트를 보내 버튼과 점 표시를 실제 위치에 맞춘다. 마지막으로 writeSelectionToAddress()가 history.replaceState로 주소의 industry 값만 바꾸고, 선택이 없으면 그 파라미터를 지운다. -->
 
 ### 업종이 골라진 주소로 열기
 
@@ -203,7 +212,7 @@ sequenceDiagram
     Browser->>Script: DOM 파싱 뒤 실행 (defer)
     Script->>Script: 칩 12개 생성, 카드 태그에 큰 업종 이름 붙임
     Script->>Browser: 주소에서 industry 값 읽기
-    Script->>Script: 쉼표로 나누고 목록에 있는 식별자만 selectedIds에 넣음
+    Script->>Script: 쉼표로 나눈 값 중 칩 순서상 가장 앞의 유효한 식별자 하나를 selectedId로 정함
     Script->>Section: render 실행 후 필터의 hidden 해제
     alt 유효한 업종이 있고 주소에 해시가 없음
         Script->>Section: scrollIntoView (instant)
@@ -214,7 +223,7 @@ sequenceDiagram
     end
 ```
 
-<!-- Text fallback: 방문자가 industry 값이 든 주소를 열면 script.js가 DOM 파싱 뒤(defer) 실행된다. 필터 블록은 칩 12개를 만들고 카드 태그에 큰 업종 이름을 붙인 다음, 주소의 industry 값을 쉼표로 나눠 목록에 있는 식별자만 selectedIds에 넣고 render()를 실행한 뒤 필터의 hidden을 푼다. 유효한 업종이 하나 이상 있고 주소에 # 표기가 없으면 section#references로 즉시 이동하고, load 이벤트 때 방문자가 아직 휠, 터치, 키를 쓰지 않았으면 한 번 더 맞춘다(이미지가 늦게 불러와져 위치가 밀리는 것을 보정). 유효한 업종이 없거나 # 표기가 있으면 위치를 옮기지 않는다. -->
+<!-- Text fallback: 방문자가 industry 값이 든 주소를 열면 script.js가 DOM 파싱 뒤(defer) 실행된다. 필터 블록은 칩 12개를 만들고 카드 태그에 큰 업종 이름을 붙인 다음, 주소의 industry 값을 쉼표로 나눠 칩 순서상 가장 앞의 유효한 식별자 하나를 selectedId로 정하고(없으면 null) render()를 실행한 뒤 필터의 hidden을 푼다. 유효한 업종이 있고 주소에 # 표기가 없으면 section#references로 즉시 이동하고, load 이벤트 때 방문자가 아직 휠, 터치, 키를 쓰지 않았으면 한 번 더 맞춘다(이미지가 늦게 불러와져 위치가 밀리는 것을 보정). 유효한 업종이 없거나 # 표기가 있으면 위치를 옮기지 않는다. -->
 
 ### 모바일 메뉴 토글
 
