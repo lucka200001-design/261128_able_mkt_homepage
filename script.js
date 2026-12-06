@@ -89,7 +89,8 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
     industryId: industryOf(element),
     isReference: element.classList.contains("reference-card"),
   }));
-  const selectedIds = new Set();
+  // 한 번에 한 업종만 선택된다. null이면 "전체"다.
+  let selectedId = null;
   const chips = [];
 
   const createChip = (id, label, count) => {
@@ -139,10 +140,11 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
     if (rest) tag.append(rest);
   };
 
+  // 여러 값이 든 예전 링크는 칩 순서로 가장 앞의 업종 하나로 연다. 없으면 null("전체")이다.
   const readSelectionFromAddress = () => {
     const raw = new URLSearchParams(window.location.search).get("industry") || "";
     const requestedIds = raw.split(",").map((value) => value.trim().toLowerCase());
-    return industryIds.filter((id) => requestedIds.includes(id));
+    return industryIds.find((id) => requestedIds.includes(id)) || null;
   };
 
   // 다른 주소 값과 # 뒤 표기는 그대로 두고 industry 값만 바꾼다.
@@ -151,8 +153,7 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
       .slice(1)
       .split("&")
       .filter((part) => part && part.split("=")[0] !== "industry");
-    const orderedIds = industryIds.filter((id) => selectedIds.has(id));
-    if (orderedIds.length > 0) queryParts.push("industry=" + orderedIds.join(","));
+    if (selectedId !== null) queryParts.push("industry=" + selectedId);
 
     const query = queryParts.length > 0 ? "?" + queryParts.join("&") : "";
     try {
@@ -163,19 +164,19 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
   };
 
   const render = () => {
-    const isAll = selectedIds.size === 0;
+    const isAll = selectedId === null;
     let visibleCount = 0;
     let visibleReferenceCount = 0;
     let visibleResultCount = 0;
 
     chips.forEach((chip) => {
       const id = chip.getAttribute("data-industry-chip");
-      const isPressed = id === allChipId ? isAll : selectedIds.has(id);
+      const isPressed = id === allChipId ? isAll : id === selectedId;
       chip.setAttribute("aria-pressed", String(isPressed));
     });
 
     cards.forEach((card) => {
-      const isVisible = isAll || selectedIds.has(card.industryId);
+      const isVisible = isAll || card.industryId === selectedId;
       card.element.hidden = !isVisible;
       if (!isVisible) return;
       visibleCount += 1;
@@ -193,10 +194,11 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
     sliderTracks.forEach((track) => track.dispatchEvent(new Event("scroll")));
   };
 
-  const toggleSelection = (id) => {
-    if (id === allChipId) selectedIds.clear();
-    else if (selectedIds.has(id)) selectedIds.delete(id);
-    else selectedIds.add(id);
+  // "전체"나 이미 선택된 업종을 누르면 "전체"로, 그 밖에는 누른 업종 하나로 바꾼다.
+  const selectIndustry = (id) => {
+    const nextId = id === allChipId || id === selectedId ? null : id;
+    if (nextId === selectedId) return;
+    selectedId = nextId;
     render();
     writeSelectionToAddress();
   };
@@ -214,20 +216,20 @@ document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
   );
   chipDefinitions.forEach((definition) => {
     const chip = createChip(definition.id, definition.label, definition.count);
-    chip.addEventListener("click", () => toggleSelection(definition.id));
+    chip.addEventListener("click", () => selectIndustry(definition.id));
     chipGroup.append(chip);
     chips.push(chip);
   });
 
   cards.forEach(labelTag);
 
-  const initialIds = readSelectionFromAddress();
-  initialIds.forEach((id) => selectedIds.add(id));
+  const initialId = readSelectionFromAddress();
+  selectedId = initialId;
   render();
   filter.hidden = false;
 
   // 업종이 선택된 링크로 열면 레퍼런스 섹션에서 시작한다(# 이동이 있으면 그쪽을 따른다).
-  if (initialIds.length > 0 && !window.location.hash) {
+  if (initialId !== null && !window.location.hash) {
     let hasVisitorMoved = false;
     ["wheel", "touchstart", "keydown"].forEach((type) => {
       window.addEventListener(type, () => { hasVisitorMoved = true; }, { passive: true, once: true });
