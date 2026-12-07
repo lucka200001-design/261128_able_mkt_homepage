@@ -706,7 +706,7 @@ p {
   margin-bottom: 0.75rem;
 }
 
-.contact > div > p:last-child {
+.contact > div > p:last-of-type {
   max-width: 34rem;
   margin-bottom: 0;
   color: #c4cdc7;
@@ -739,10 +739,36 @@ p {
   font-size: 1.2rem !important;
 }
 
+.office-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #c4cdc7;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.office-list span {
+  margin-right: 0.5rem;
+  color: #f7f8f5;
+  font-weight: 700;
+}
+
+.contact .office-list {
+  margin-top: 1.25rem;
+}
+
 .site-footer {
+  flex-wrap: wrap;
   gap: 1rem;
   background: #17231e;
   color: #f7f8f5;
+}
+
+.site-footer .office-list {
+  flex-basis: 100%;
 }
 
 .site-footer p {
@@ -844,6 +870,10 @@ p {
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .site-footer .office-list {
+    flex-basis: auto;
   }
 }
 
