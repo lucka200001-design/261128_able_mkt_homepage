@@ -94,5 +94,13 @@
     "scope": "express",
     "status": "complete",
     "request": "2faac6ea"
+  },
+  {
+    "uuid": "01a268e1-73ce-7761-8028-0a9bb0d6a8bd",
+    "slug": "ganpanstar-reference",
+    "dirName": "261212-ganpanstar-reference",
+    "scope": "express",
+    "status": "complete",
+    "request": "9dbcf246"
   }
 ]

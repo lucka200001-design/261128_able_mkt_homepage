@@ -1,0 +1,12 @@
+{
+  "requirements": [
+    { "id": "FR1", "files": ["assets/ganpanstar-daangn-01.jpg … -08.jpg"], "check": "A1" },
+    { "id": "FR2", "files": ["assets/"], "check": "A2" },
+    { "id": "FR3", "files": ["index.html"], "check": "A3, A4" },
+    { "id": "FR4", "files": ["index.html"], "check": "A5" },
+    { "id": "FR5", "files": ["index.html"], "check": "A6" },
+    { "id": "NFR1", "files": ["assets/ganpanstar-daangn-*.jpg"], "check": "A1" },
+    { "id": "NFR2", "files": ["index.html"], "check": "B1" },
+    { "id": "NFR3", "files": [], "check": "B1, B2" }
+  ]
+}

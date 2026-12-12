@@ -1,0 +1,12 @@
+{
+  "requirements": [
+    { "id": "FR1", "source": "Q1, Q2", "text": "프로필 사진 8장 저장" },
+    { "id": "FR2", "source": "assumption", "text": "개인 정보 보이는 사진 2장 제외" },
+    { "id": "FR3", "source": "Q1, memory:M1", "text": "당나발포차 뒤에 간판스타 카드 추가, 슬라이더 8장" },
+    { "id": "FR4", "source": "Q1, memory:M1", "text": "단골 18명, ★5.0(후기 24개), 무료 견적 쿠폰, 소식 3건" },
+    { "id": "FR5", "source": "Q2, memory:M1", "text": "설명, 미표기 이유, 기준 시점, 프로필 링크" },
+    { "id": "NFR1", "source": "assumption", "text": "이미지 150KB 이하" },
+    { "id": "NFR2", "source": "team.md Testing Posture", "text": "네 화면 폭 확인" },
+    { "id": "NFR3", "source": "team.md Testing Posture", "text": "기존 동작 유지" }
+  ]
+}
