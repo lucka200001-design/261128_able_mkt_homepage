@@ -1,0 +1,15 @@
+{
+  "requirements": [
+    { "id": "FR1", "source": "Q1", "text": "소재 10개의 미리보기 캡처본을 assets에 저장" },
+    { "id": "FR2", "source": "Q2, Q3", "text": "원본 5장 뒤에 미리보기 10장을 덧붙여 15장" },
+    { "id": "FR3", "source": "assumption", "text": "정사각형 회색 바탕 가운데에 카드를 놓아 잘리지 않게" },
+    { "id": "FR4", "source": "team.md Code Style", "text": "점 15개, 미리보기마다 alt" },
+    { "id": "FR5", "source": "Q3, Q4, Q5, memory:M1", "text": "운영 기간 2025.01–10(집행 261일), 단골 69명, ★5.0(후기 3개), 광고비 250만 원" },
+    { "id": "FR6", "source": "Q4, memory:M1", "text": "기준 시점 문구 교체와 당근 프로필 링크" },
+    { "id": "FR7", "source": "desc", "text": "다른 카드는 바꾸지 않음" },
+    { "id": "NFR1", "source": "assumption", "text": "미리보기 한 장당 150KB 이하" },
+    { "id": "NFR2", "source": "memory", "text": "계정 ID·잔액·로그인·결제 정보 노출 없음" },
+    { "id": "NFR3", "source": "team.md Testing Posture", "text": "네 화면 폭에서 넘침 없음, 점 15개가 카드 안에" },
+    { "id": "NFR4", "source": "team.md Testing Posture", "text": "기존 동작 유지, style.css·script.js 변경 없음" }
+  ]
+}
