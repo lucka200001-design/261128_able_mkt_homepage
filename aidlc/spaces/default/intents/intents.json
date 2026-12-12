@@ -38,5 +38,29 @@
     "scope": "express",
     "status": "complete",
     "request": "6eda372a"
+  },
+  {
+    "uuid": "01a24de6-0256-76ef-b514-34a6c3d2da7a",
+    "slug": "naver-reference-cards",
+    "dirName": "261207-naver-reference-cards",
+    "scope": "express",
+    "status": "complete",
+    "request": "60d34767"
+  },
+  {
+    "uuid": "01a24e00-87c1-7313-81d1-ce044052b739",
+    "slug": "office-address",
+    "dirName": "261207-office-address",
+    "scope": "express",
+    "status": "complete",
+    "request": "1b27ab32"
+  },
+  {
+    "uuid": "01a25ae1-b345-71fa-8078-ce497626326d",
+    "slug": "reference-full-period",
+    "dirName": "261209-reference-full-period",
+    "scope": "express",
+    "status": "complete",
+    "request": "3eda4d18"
   }
 ]
