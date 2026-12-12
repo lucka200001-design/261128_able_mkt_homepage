@@ -1,0 +1,14 @@
+{
+  "requirements": [
+    { "id": "FR1", "files": ["assets/icmotors-daangn-01.jpg … -15.jpg"] },
+    { "id": "FR2", "files": ["assets/icmotors-daangn-preview-01.jpg … -19.jpg"] },
+    { "id": "FR3", "files": ["index.html", "style.css"] },
+    { "id": "FR4", "files": ["index.html"] },
+    { "id": "FR5", "files": ["index.html"] },
+    { "id": "FR6", "files": [] },
+    { "id": "NFR1", "files": ["assets/icmotors-daangn-*.jpg"] },
+    { "id": "NFR2", "files": ["style.css"] },
+    { "id": "NFR3", "files": ["index.html", "style.css"] },
+    { "id": "NFR4", "files": ["index.html"] }
+  ]
+}
