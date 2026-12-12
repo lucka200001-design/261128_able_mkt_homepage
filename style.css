@@ -552,7 +552,11 @@ p {
   bottom: 0.7rem;
   left: 50%;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.4rem;
+  width: max-content;
+  max-width: 100%;
   transform: translateX(-50%);
 }
 
