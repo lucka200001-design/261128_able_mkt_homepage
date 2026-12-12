@@ -1,0 +1,10 @@
+{
+  "requirements": [
+    { "id": "FR1", "source": "desc", "text": "슬라이더에서 중복 사진 3장을 빼고 5장만 남긴다" },
+    { "id": "FR2", "source": "desc", "text": "점 표시를 5개로 맞춘다" },
+    { "id": "FR3", "source": "desc", "text": "쓰지 않게 된 이미지 파일 3개를 assets에서 지운다" },
+    { "id": "FR4", "source": "assumption", "text": "카드 글과 다른 카드는 바꾸지 않는다" },
+    { "id": "NFR1", "source": "team.md Testing Posture", "text": "네 화면 폭에서 넘침 없음, 슬라이더 끝까지 이동" },
+    { "id": "NFR2", "source": "team.md Testing Posture", "text": "기존 동작 유지" }
+  ]
+}

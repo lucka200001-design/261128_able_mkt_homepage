@@ -1,0 +1,10 @@
+{
+  "requirements": [
+    { "id": "FR1", "files": ["index.html"], "checks": ["A1"] },
+    { "id": "FR2", "files": ["index.html"], "checks": ["A2"] },
+    { "id": "FR3", "files": ["assets/danabal-daangn-beer2.jpg", "assets/danabal-daangn-beer3.jpg", "assets/danabal-daangn-logo2.jpg"], "checks": ["A3"] },
+    { "id": "FR4", "files": ["index.html"], "checks": ["B1"] },
+    { "id": "NFR1", "files": ["index.html"], "checks": ["A2", "B2"] },
+    { "id": "NFR2", "files": ["index.html"], "checks": ["B2"] }
+  ]
+}
