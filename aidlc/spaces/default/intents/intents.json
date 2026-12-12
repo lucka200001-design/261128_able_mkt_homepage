@@ -70,5 +70,13 @@
     "scope": "express",
     "status": "complete",
     "request": "c6a94d39"
+  },
+  {
+    "uuid": "01a268a8-2c80-79e8-8a0a-66e789131499",
+    "slug": "danabal-all-creatives",
+    "dirName": "261212-danabal-all-creatives",
+    "scope": "express",
+    "status": "complete",
+    "request": "f7553ac1"
   }
 ]
