@@ -1,0 +1,12 @@
+{
+  "requirements": [
+    { "id": "FR1", "source": "desc" },
+    { "id": "FR2", "source": "desc" },
+    { "id": "FR3", "source": "project.md Decided" },
+    { "id": "FR4", "source": "desc" },
+    { "id": "NFR1", "source": "team.md" },
+    { "id": "NFR2", "source": "team.md" },
+    { "id": "NFR3", "source": "desc" },
+    { "id": "NFR4", "source": "team.md" }
+  ]
+}
