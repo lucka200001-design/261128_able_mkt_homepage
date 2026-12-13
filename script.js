@@ -48,6 +48,121 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
   update();
 });
 
+// 레퍼런스 이미지를 누르면 화면 가득 확대해 보여 준다. 같은 카드의 이미지는 이전/다음으로 넘겨 본다.
+const lightboxImages = Array.from(document.querySelectorAll(".reference-art img"));
+if (lightboxImages.length > 0) {
+  const lightbox = document.createElement("div");
+  lightbox.className = "lightbox";
+  lightbox.hidden = true;
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "이미지 크게 보기");
+
+  const createButton = (className, label, text) => {
+    const button = document.createElement("button");
+    button.className = "lightbox-btn " + className;
+    button.type = "button";
+    button.setAttribute("aria-label", label);
+    button.textContent = text;
+    return button;
+  };
+
+  const image = document.createElement("img");
+  image.className = "lightbox-image";
+  const closeButton = createButton("lightbox-close", "닫기", "×");
+  const prevButton = createButton("lightbox-prev", "이전 이미지", "‹");
+  const nextButton = createButton("lightbox-next", "다음 이미지", "›");
+  const count = document.createElement("p");
+  count.className = "lightbox-count";
+  count.setAttribute("aria-live", "polite");
+
+  lightbox.append(image, closeButton, prevButton, nextButton, count);
+  document.body.append(lightbox);
+
+  let gallery = [];
+  let galleryIndex = 0;
+  let returnFocus = null;
+
+  const show = (index) => {
+    galleryIndex = (index + gallery.length) % gallery.length;
+    const source = gallery[galleryIndex];
+    image.src = source.currentSrc || source.src;
+    image.alt = source.alt;
+    const hasMany = gallery.length > 1;
+    prevButton.hidden = !hasMany;
+    nextButton.hidden = !hasMany;
+    count.hidden = !hasMany;
+    count.textContent = `${galleryIndex + 1} / ${gallery.length}`;
+  };
+
+  const open = (source) => {
+    const art = source.closest(".reference-art");
+    gallery = Array.from(art.querySelectorAll("img"));
+    returnFocus = document.activeElement;
+    show(gallery.indexOf(source));
+    lightbox.hidden = false;
+    document.body.classList.add("is-lightbox-open");
+    closeButton.focus();
+  };
+
+  const close = () => {
+    lightbox.hidden = true;
+    document.body.classList.remove("is-lightbox-open");
+    image.removeAttribute("src");
+    if (returnFocus) returnFocus.focus();
+  };
+
+  closeButton.addEventListener("click", close);
+  prevButton.addEventListener("click", () => show(galleryIndex - 1));
+  nextButton.addEventListener("click", () => show(galleryIndex + 1));
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) close();
+  });
+  lightbox.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowLeft" && gallery.length > 1) show(galleryIndex - 1);
+    if (event.key === "ArrowRight" && gallery.length > 1) show(galleryIndex + 1);
+    // 창이 열린 동안 키보드 초점이 창 밖으로 나가지 않게 한다.
+    if (event.key === "Tab") {
+      const focusable = [closeButton, prevButton, nextButton].filter((button) => !button.hidden);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  lightboxImages.forEach((source) => {
+    source.addEventListener("click", () => open(source));
+    // 슬라이더 밖 이미지는 키보드로도 열 수 있게 한다. 슬라이더는 트랙에서 Enter로 연다.
+    if (!source.closest(".slider-track")) {
+      source.tabIndex = 0;
+      source.setAttribute("role", "button");
+      source.setAttribute("aria-label", source.alt + " (크게 보기)");
+      source.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open(source);
+        }
+      });
+    }
+  });
+
+  document.querySelectorAll(".reference-art .slider-track").forEach((track) => {
+    track.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      const source = track.querySelectorAll("img")[index];
+      if (source) open(source);
+    });
+  });
+}
+
 document.querySelectorAll("[data-industry-filter]").forEach((filter) => {
   const chipGroup = filter.querySelector("[data-industry-chips]");
   // 매체 칩 자리가 없으면 매체 칩 없이 업종 필터만 동작한다.
