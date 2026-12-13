@@ -881,6 +881,12 @@ body.is-lightbox-open {
   color: #f7f8f5;
 }
 
+.site-footer .footer-keywords {
+  flex-basis: 100%;
+  color: #7d8a83;
+  font-size: 0.72rem;
+}
+
 @media (max-width: 1100px) {
   .reference-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -983,7 +989,8 @@ body.is-lightbox-open {
     flex-direction: column;
   }
 
-  .site-footer .office-list {
+  .site-footer .office-list,
+  .site-footer .footer-keywords {
     flex-basis: auto;
   }
 }
