@@ -842,12 +842,23 @@
             </div>
           </li>
           <li class="reference-card" data-media="meta" data-industry="shopping">
-            <div class="reference-art reference-art--social">
-              <img
-                src="assets/ablebio-social-card.png"
-                alt="에이블바이오의 해산물 제품 카드뉴스"
-                loading="lazy"
-              />
+            <div class="reference-art reference-art--social reference-slider" data-slider>
+              <div class="slider-track" tabindex="0" aria-label="에이블바이오 이미지 (좌우로 넘겨 보기)">
+                <img
+                  src="assets/ablebio-social-card.png"
+                  alt="에이블바이오의 해산물 제품 카드뉴스"
+                  loading="lazy"
+                />
+                <img
+                  class="slide-contain"
+                  src="assets/ablebio-profile-stats.png"
+                  alt="에이블바이오 비즈프로필 최근 14일(2026.10.20–11.02) 통계: 조회수 5,608회, 방문 고객수 4,946명(단골 136명, 단골 외 4,810명), 10월 28일부터 급증"
+                  loading="lazy"
+                />
+              </div>
+              <button class="slider-btn slider-prev" type="button" aria-label="이전 이미지">&lsaquo;</button>
+              <button class="slider-btn slider-next" type="button" aria-label="다음 이미지">&rsaquo;</button>
+              <div class="slider-dots" aria-hidden="true"><span class="is-active"></span><span></span></div>
             </div>
             <div class="reference-copy">
               <p class="reference-tag">인스타그램 · 카드뉴스</p>
