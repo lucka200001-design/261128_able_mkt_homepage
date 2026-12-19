@@ -643,31 +643,6 @@ body.is-lightbox-open {
   right: 0.6rem;
 }
 
-.slider-dots {
-  position: absolute;
-  bottom: 0.7rem;
-  left: 50%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem;
-  width: max-content;
-  max-width: 100%;
-  transform: translateX(-50%);
-}
-
-.slider-dots span {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 0 0 1px rgba(17, 19, 28, 0.35);
-}
-
-.slider-dots span.is-active {
-  background: #fff;
-}
-
 .reference-link {
   color: #11131c;
   font-weight: 700;
