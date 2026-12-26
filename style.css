@@ -170,7 +170,7 @@ p {
 }
 
 .intro {
-  max-width: 60rem;
+  max-width: calc(60rem + 24vw);
 }
 
 .section h2 {
