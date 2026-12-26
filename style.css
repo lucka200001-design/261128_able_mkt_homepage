@@ -306,6 +306,26 @@ p {
   font-weight: 700;
 }
 
+.video {
+  background: #f7f8f5;
+}
+
+.video-frame {
+  max-width: 60rem;
+  margin-top: 2.5rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #17231e;
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .references {
   background: #f7f8f5;
 }
