@@ -201,6 +201,26 @@ p {
   height: auto;
 }
 
+.representative {
+  padding-top: 0;
+}
+
+.profile-grid {
+  display: grid;
+  max-width: 60rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.profile-grid .service-card {
+  background: #fff;
+}
+
+.profile-grid .service-list {
+  font-size: 0.95rem;
+}
+
 .services {
   background: #edf0e9;
 }
@@ -968,7 +988,12 @@ body.is-lightbox-open {
     padding: 5rem 7vw;
   }
 
-  .service-grid {
+  .representative {
+    padding-top: 0;
+  }
+
+  .service-grid,
+  .profile-grid {
     grid-template-columns: 1fr;
   }
 
