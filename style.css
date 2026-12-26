@@ -288,6 +288,44 @@ p {
   content: "";
 }
 
+.channel-block {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #dce1d8;
+  border-radius: 1rem;
+  background: #f7f8f5;
+}
+
+.channel-block h3 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+.channel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channel-list li {
+  padding: 0.6rem 1rem;
+  border: 1px solid #dce1d8;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.channel-list span {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
 .service-feature {
   display: grid;
   grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
