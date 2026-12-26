@@ -186,6 +186,21 @@ p {
   line-height: 1.9;
 }
 
+.intro-thumbnail {
+  display: block;
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid #dce1d8;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.intro-thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .services {
   background: #edf0e9;
 }
