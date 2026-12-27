@@ -17,6 +17,23 @@ navigation.addEventListener("click", (event) => {
   }
 });
 
+// 주소의 member 값(?member=1, ?member=2)에 맞는 사람의 소개를 보여 준다.
+// 값이 없거나 목록에 없으면 기본 "대표 소개"를 그대로 둔다.
+document.querySelectorAll("#representative").forEach((section) => {
+  const title = section.querySelector("#representative-title");
+  const eyebrow = section.querySelector(".eyebrow");
+  const profiles = Array.from(section.querySelectorAll("[data-member]"));
+  const requestedId = new URLSearchParams(window.location.search).get("member");
+  const selected = profiles.find((profile) => profile.getAttribute("data-member") === requestedId);
+  if (!title || !eyebrow || !selected) return;
+
+  profiles.forEach((profile) => {
+    profile.hidden = profile !== selected;
+  });
+  eyebrow.textContent = "PROFILE";
+  title.textContent = selected.getAttribute("data-member-name") + " 소개";
+});
+
 document.querySelectorAll("[data-slider]").forEach((slider) => {
   const track = slider.querySelector(".slider-track");
   const prev = slider.querySelector(".slider-prev");
