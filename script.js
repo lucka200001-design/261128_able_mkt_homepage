@@ -34,6 +34,26 @@ document.querySelectorAll("#representative").forEach((section) => {
   title.textContent = selected.getAttribute("data-member-name") + " 소개";
 });
 
+// 광고주 상호는 기본으로 가리고, 주소에 view=1이 있을 때만 보여 준다.
+// data-open-text/alt/label은 공개용 글이고, <template data-open-only>는 공개할 때만 넣는 내용이다.
+const isNameOpen = new URLSearchParams(window.location.search).get("view") === "1";
+// 슬라이더가 이미지 수를 셀 때 섞이지 않게 template은 어느 쪽이든 문서에서 뺀다.
+document.querySelectorAll("template[data-open-only]").forEach((template) => {
+  if (isNameOpen) template.before(document.importNode(template.content, true));
+  template.remove();
+});
+if (isNameOpen) {
+  document.querySelectorAll("[data-open-text]").forEach((element) => {
+    element.textContent = element.getAttribute("data-open-text");
+  });
+  document.querySelectorAll("[data-open-label]").forEach((element) => {
+    element.setAttribute("aria-label", element.getAttribute("data-open-label"));
+  });
+  document.querySelectorAll("[data-open-alt]").forEach((element) => {
+    element.alt = element.getAttribute("data-open-alt");
+  });
+}
+
 document.querySelectorAll("[data-slider]").forEach((slider) => {
   const track = slider.querySelector(".slider-track");
   const prev = slider.querySelector(".slider-prev");
@@ -42,6 +62,9 @@ document.querySelectorAll("[data-slider]").forEach((slider) => {
   if (!track || !prev || !next) return;
 
   const slideCount = track.children.length;
+  // 한 장뿐이면 넘길 이미지가 없어 이전/다음 버튼을 감춘다.
+  prev.hidden = slideCount < 2;
+  next.hidden = slideCount < 2;
   const currentIndex = () => Math.round(track.scrollLeft / track.clientWidth);
 
   const update = () => {
